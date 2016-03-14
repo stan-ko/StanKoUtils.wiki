@@ -1,6 +1,6 @@
 Welcome to the StanKoUtils wiki!
 
-The image package contains an ImageLoader lib and was based on a Google's sample (handling bitmaps sufficiently) and it uses RecyclingBitmap. Since there are several better libs available like Glide this set of classes a way deprecated and not maintained.
+The image package contains an ImageLoader lib and was based on a Google's sample (handling bitmaps sufficiently) and it uses RecyclingBitmap. Since there are several better libs available like Glide, Picasso, Fresco this set of classes a way deprecated and not maintained.
 
 ImageUtils has a numerous of methods of Bitmap transformations like resize, convert to Drawable, take a screenshot of a single View or the whole Activity's screen, Bitmap image info, convert color image to B&W etc.
 

@@ -1,5 +1,6 @@
-It is a handy class to synchronize on while multithreading. Its like a mutable boolean. Usually we create an instance of Object to synchronize on it but Object is not informative if we need it.
-Assume you want to build like a queue making so that another thread/task could start only when the first is completed. In a world of callback interfaces it is easy to do. But what about a simple Thread with some job?
+It is a handy class to synchronize on while multithreading. Its like a mutable boolean with an extra feature.
+Usually we create an instance of Object to synchronize threads on but Object is not informative when we need it.
+Assume you want to build like a queue making so that another thread/task could start only when the first is completed. In a world of callback interfaces it is easy to do but a bit more code and no thread safety. 
 
 The logic is simple:
 `setRunning()` sets main boolean value to true and if it is already has been set to true it returns false and true otherwise.

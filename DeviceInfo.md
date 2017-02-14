@@ -7,7 +7,7 @@ It is a class that provides core information about the device and its screen. To
     // other initialization code
 }`
 
-`**init()**` is the most essential method and you must call it first in order to use the class.
+**`init()`** is the most essential method and you must call it first in order to use the class.
 
 Now the most usable methods are isTablet(), hasAPI(int desired_API_to_check_compatibility) and display size info.
 

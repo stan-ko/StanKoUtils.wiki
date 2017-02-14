@@ -7,8 +7,7 @@ Sending E-Mails methods with variety sets of parameters.
     public static void sendEmail(Context context,
                                  final String receiver,
                                  final String subject,
-                                 final String text
-    )
+                                 final String text)
 Starts EMail intent with filled by given receiver (one and only), subject and text (message)
 
     public static void sendEmail(Context context,
@@ -38,7 +37,8 @@ Starts EMail intent with filled by given receiver (one), subject and text. `pick
 Starts EMail intent with filled by given receivers (array), subject and text. `pickerTitle` is a title of E-Mail app picker/chooser. `securityErrorMessage` - custom message shown in case of security exception, `noAssociatedAppErrorMessage` - custom message shown in case of no E-Mail app could be found.
 
 
-mail with attaches
+mail with attachments
+
     public static void sendEmail(Context context,
                                  final String receiver,
                                  final String subject,
@@ -51,7 +51,7 @@ Starts EMail intent with filled by given receiver (one), subject, text and Files
                                  final String subject,
                                  final String text,
                                  final File... files)
-Starts E-Mail intent with filled by given receivers (array), subject, text and array of files as attaches.
+Starts E-Mail intent with filled by given receivers (array), subject, text and array of files as attachments.
 
 
     public static void sendEmail(Context context,
@@ -74,4 +74,4 @@ Starts EMail intent with filled by given receiver (one), subject, text and Files
                                  String noAssociatedAppErrorMessage,
                                  final File... files) 
 
-Starts E-Mail intent with filled by given receivers (array), subject, text and array of files as attaches. `pickerTitle` is a title of E-Mail app picker/chooser. `securityErrorMessage` - custom message shown in case of security exception, `noAssociatedAppErrorMessage` - custom message shown in case of no E-Mail app could be found.
+Starts E-Mail intent with filled by given receivers (array), subject, text and array of files as attachments. `pickerTitle` is a title of E-Mail app picker/chooser. `securityErrorMessage` - custom message shown in case of security exception, `noAssociatedAppErrorMessage` - custom message shown in case of no E-Mail app could be found.

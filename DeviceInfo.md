@@ -70,4 +70,4 @@ recording issues. This is pretty nasty since it is string matching method, but u
 
 **`hasAPI(int desired_API_level)`**, boolean, returns true if device is compatible to corresponding API level. Based on Build.VERSION.SDK_INT
 
-The most usable methods are isTablet(), hasAPI() and display size info.
+The most usable methods are **`isTablet()`**, **`hasAPI()`** and display size info.

@@ -22,25 +22,25 @@ So then the PTR triggers for the first time you set true to blUpdateTask:
 
 Now, to start my task I do as follows (if inside of some method):
 
-private void onPTRTriggered(){
+`private void onPTRTriggered(){`
 
-   synchronized(blUpdateTask){
+   `synchronized(blUpdateTask){`
 
-      if (blUpdateTask.setRunning()) {
+      `if (blUpdateTask.setRunning()) {`
 
-          // the code to run to make update, could be a REST API using Retrofit call
+          `// the code to run to make update, could be a REST API using Retrofit call`
 
-          // after code executing finish we must call blUpdateTask.setFinished()
+          `// after code executing finish we must call blUpdateTask.setFinished()`
 
-      } else {
+      `} else {`
 
-         // failover code, means that the uodate task is in the process already
+         `// failover code, means that the uodate task is in the process already`
 
-      }
+      `}`
 
-   }
+   `}`
 
-}
+`}`
 
 
 Now what is the profit of this approach? 

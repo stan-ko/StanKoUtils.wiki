@@ -1,12 +1,9 @@
 It is a class that provides core information about the device and its screen. To use it you must init it using Context. The init method stores application context in a private static field, since Application is a singleton it is OK to keep it in a static field. Basically init does it like:
 
-`public static boolean init(Context context){`
-
-`    sAppContext = context.getApplicationContext(); // to be sure that Application Context will be stored`
-
-    `// other initialization code`
-
-`} `
+`public static boolean init(Context context){
+    sAppContext = context.getApplicationContext(); // to be sure that Application Context will be stored
+    // other initialization code
+}`
 
 `init()` is the most essential method and you must call it first in order to use the class.
 
@@ -21,7 +18,7 @@ getStatusBarHeight(Context context)
 
 `getNavigationBarHeight(Context context)`, int, returns the height of a Navigation Bar (bottom most bar with 3-4 navigation buttons) in pixels.
 
-``isTablet()`, boolean, returns result of isTabletByResources().  `
+`isTablet()`, boolean, returns result of isTabletByResources().
 `isTabletByResources()`, boolean, returns true if it runs on a tablet device. Based on resources folders, basically there is an boolean resource with true value stored in a values-sw600dp-large folder.  
 `isTabletByScreen()`, boolean, returns true if it runs on a tablet device. Based on calculated screen size, for screenInches >= 7 it returns true, however this method is not enough precise for a variety of android devices. For example, for Samsung Mega (which is 6.3") it calculates diagonal size as more than 9".
 

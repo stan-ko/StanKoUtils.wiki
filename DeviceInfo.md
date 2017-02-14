@@ -1,7 +1,6 @@
 It is a class that provides core information about the device and its screen. To use it you must init it using Context. The init method stores application context in a private static field, since Application is a singleton it is OK to keep it in a static field. Basically init does it like:
 
 `public static boolean init (Context context) {`
-
     `sAppContext = context.getApplicationContext(); // to be sure that Application Context will be stored`
 
     `// other initialization code`

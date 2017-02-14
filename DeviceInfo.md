@@ -61,8 +61,7 @@ getDeviceIMEI(Context context), same method, to be called without prior DeviceIn
 
 **`getDeviceMaxSideSizeByDensity()`**, int, returns common and safe image maximum side side according to device display density, which could be used for images previews, like in common lists of items where we place an image preview at left and description to the right of image.
 
-**`isSamsungGalaxyShit()`**, boolean, methid tries to figure out if the current phone is Galaxy S based, since it has
-recording issues. This is pretty nasty since it is string matching method, but unless I can get a better way to do it...
+**`isSamsungGalaxyShit()`**, boolean, method tries to figure out if the current phone is Galaxy S based, since it has recording issues. This is pretty nasty since it is string matching method, but unless I can get a better way to do it... Based on the list of known models.
 
 **`hasImageCaptureBug()`**, boolean, returns true for known devices with camera capture bug.
 

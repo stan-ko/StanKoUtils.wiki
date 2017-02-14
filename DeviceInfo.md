@@ -8,8 +8,6 @@ It is a class that provides core information about the device and its screen. To
 
 **`init()`** is the most essential method and you must call it first in order to use this class.
 
-Now the most usable methods are isTablet(), hasAPI(int desired_API_to_check_compatibility) and display size info.
-
 **`getSmallestScreenSideSize()`**, int, returns the smallest device screen side size in pixels, i.e. 600 for 800x600 screen.
 
 **`getBiggestScreenSideSize()`**, int, returns the greatest device screen side size in pixels, 800 for 800x600 screen.
@@ -71,3 +69,5 @@ recording issues. This is pretty nasty since it is string matching method, but u
 **`hasAPI7()...hasAPI22()`**, boolean, returns true if device is compatible to corresponding API level. Based on Build.VERSION.SDK_INT. A short version of following method.
 
 **`hasAPI(int desired_API_level)`**, boolean, returns true if device is compatible to corresponding API level. Based on Build.VERSION.SDK_INT
+
+The most usable methods are isTablet(), hasAPI() and display size info.

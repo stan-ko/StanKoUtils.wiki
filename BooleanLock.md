@@ -3,10 +3,10 @@ Usually we create an instance of Object to synchronize threads on but Object is 
 Assume you want to build like a queue making so that another thread/task could start only when the first is completed. In a world of callback interfaces it is easy to do but a bit more code and no thread safety. 
 
 The logic is simple:
-`setRunning()` sets main boolean value to true and if it is already has been set to true it returns false and true otherwise.
-`setFinished()` sets main boolean value to false.
-`isRunning()` returns true if main boolean value is true
-`isFinished()` returns true if main boolean value is false
+**`setRunning()`** sets main boolean value to true and if it is already has been set to true it returns false and true otherwise.
+**`setFinished()`** sets main boolean value to false.
+**`isRunning()`** returns true if main boolean value is true
+**`isFinished()`** returns true if main boolean value is false
 
 So while some task is running or the same task is already running the BooleanLock value must be set to true and false in the end allowing other threads to run.
 

@@ -23,23 +23,14 @@ So then the PTR triggers for the first time you set true to blUpdateTask:
 Now, to start my task I do as follows (if inside of some method):
 
     private void onPTRTriggered(){
-    
        synchronized(blUpdateTask){
-    
           if (blUpdateTask.setRunning()) {
-    
               // the code to run to make update, could be a REST API using Retrofit call
-    
               // after code executing finish we must call blUpdateTask.setFinished()
-    
           } else {
-    
              // failover code, means that the uodate task is in the process already
-    
           }
-    
        }
-    
     }
 
 

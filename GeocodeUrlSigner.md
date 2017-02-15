@@ -1,0 +1,2 @@
+This class is to be used for premium subscriptions of Google services. For example to sign Google geocoding request urls. To sing a request url you need your client and a secret key, then just call  
+`public static String signUrl(final String client, final String key, final String inputUrl)`

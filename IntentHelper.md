@@ -73,35 +73,31 @@ It creates Intent for Intent.ACTION_SEND action and puts given image file as Int
                                      final File imageFile,
                                      final String shareMessage,
                                      final String pickerTitle)  
-Starts sharing intent to share a text. This Intent could be handled by any application which could handle images with text message like Social Networking apps.
-It creates Intent for Intent.ACTION_SEND action and puts given image file as Intent.EXTRA_STREAM with type "image/*". The shareMessage will be added as Intent.EXTRA_TEXT with type "text/plain".
-The pickerTitle is a custom application picker title.
+Starts sharing intent to share a text. This Intent could be handled by any application which could handle images with text message like Social Networking apps.  
+It creates Intent for Intent.ACTION_SEND action and puts given image file as Intent.EXTRA_STREAM with type "image/*". The shareMessage will be added as Intent.EXTRA_TEXT with type "text/plain".  
+The pickerTitle is a custom application picker title.  
 
 
 
     public static boolean shareAudio(final Context context,
-                                     final File messageFileMp3)
-Starts sharing intent to share a mp3-file. This Intent could be handled by any application which handles mp3  like Social Networking apps.
-It creates Intent for Intent.ACTION_SEND action and puts given mp3-file as Intent.EXTRA_STREAM with type "audio/*".
+                                     final File messageFileMp3)  
+Starts sharing intent to share a mp3-file. This Intent could be handled by any application which handles mp3  like Social Networking apps.  
+It creates Intent for Intent.ACTION_SEND action and puts given mp3-file as Intent.EXTRA_STREAM with type "audio/*".  
 
 
     public static boolean shareAudio(final Context context,
                                      final File messageFileMp3,
                                      final String shareMessage,
                                      final String pickerTitle)
-Starts sharing intent to share a mp3-file + text message. This Intent could be handled by any application which handles mp3 together with text like Social Networking apps.
-It creates Intent for Intent.ACTION_SEND action and puts given mp3-file as Intent.EXTRA_STREAM with type "audio/*". The shareMessage will be added as Intent.EXTRA_TEXT with type "text/plain".
-The pickerTitle is a custom application picker title.
+Starts sharing intent to share a mp3-file + text message. This Intent could be handled by any application which handles mp3 together with text like Social Networking apps.  
+It creates Intent for Intent.ACTION_SEND action and puts given mp3-file as Intent.EXTRA_STREAM with type "audio/*". The shareMessage will be added as Intent.EXTRA_TEXT with type "text/plain".  
+The pickerTitle is a custom application picker title.  
 
 
-    public static boolean dialPhoneNumber(final Context context, final String phoneNumber)
-Starts phone dialing Intent with Intent.ACTION_DIAL action and phoneNumber as its data. Method returns false if dialing Intent starting failed due to Exception (expecting only SecurityException, however there might be other exceptions due to phone hardware missing, etc.)
+    public static boolean dialPhoneNumber(final Context context, final String phoneNumber)  
+Starts phone dialing Intent with Intent.ACTION_DIAL action and phoneNumber as its data. Method returns false if dialing Intent starting failed due to Exception (expecting only SecurityException, however there might be other exceptions due to phone hardware missing, etc.)  
 
 
-    public static boolean showMap(final Context context, final Uri geoLocation)
-Starts Intent which usually corresponds to Google maps application, so it shows map positioned by geoLocation.
-Method returns false if Intent starting failed due to any Exception (expecting only SecurityException)
-
-        boolean isStarted = true;
-        final Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setData(geoLocation);
+    public static boolean showMap(final Context context, final Uri geoLocation)  
+Starts Intent which usually corresponds to Google maps application, so it shows map positioned by geoLocation. It is intent with Intent.ACTION_VIEW action and given geoLocation as data.  
+Method returns false if Intent starting failed due to any Exception (expecting only SecurityException).

@@ -11,8 +11,8 @@ Instantiates and applies given font to a given views (any successor of a TextVie
 
     public static float getTextSizeFromDimens(Context context, int resId)
     public static float getTextSizeFromDimens(Resources resources, int resId)
-This method used to avoid double conversion so it returns non converted dimension value disregarding any density manipulations or to pixels conversion. So if you set resource as 20sp the 20 will be returned. If you has 20sp for mdpi and 30sp for xhdpi and you run it on xhdpi device 30 will be returned.
-If you call standard `Resources` `getDimension(dimensResId)` it will return a value adjusted respectively to device density, so you will never get 20 from this method if device is not mdpi. However when you set obtained from `getDimension()` value to a `TextView` you will be surprised because Android will adjust given value once again.  
+This method used to avoid double conversion so it returns non converted dimension value disregarding any density manipulations or to pixels conversion. So if you set resource as 20sp the 20 will be returned. If you has 20sp for mdpi and 30sp for xhdpi and you run it on xhdpi device 30 will be returned.  
+Usually, when you call standard `Resources` `getDimension(dimensResId)` method it returns a value adjusted respectively to device density, so you will never get 20 from this method if device is not mdpi. However when you set obtained from `getDimension()` value to a `TextView` you will be surprised because Android will adjust given value once again.  
 For example, assume you have a declared dimension:   
     `<dimen name="text_size_20">20sp</dimen>`
 in your `values` folder which is treated by Android as mdpi. So on xhdpi device you will get 30 from getDimension() method which is OK cuz it is auto scaled by Android value regarding to your device density. But when you set this value (30) to a TextView it became 45 due to another scaling made by Android regarding to your device.

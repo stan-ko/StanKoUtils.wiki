@@ -1,0 +1,1 @@
+To be used for lazy initialization of any any other class. Actually it stores the Application Context.

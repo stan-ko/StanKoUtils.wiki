@@ -7,7 +7,7 @@ A set of handy file(s) and folder(s) manipulation methods. Most used are:
 `isWritable` - ensures that given file could be written (really has WRITE access)  
 `deleteFiles` - used to empty some folder, usually app's temp files or cache folder  
 
-Methods has been optimized for Samsung smartphones (contains a workaround for ENOENT error).
+Methods has been optimized for Samsung smartphones (contains a workaround for ENOENT error). Methods named so that you could understand what it does, like `getAvailableSpace` or `mergeFiles` etc.
 
     public static void copy(final String src, final String dst) throws IOException
     /**

@@ -1,4 +1,4 @@
-A set of handy file(s) and folder(s) manipulation methods. Most used are:
+A set of handy file(s) and folder(s) manipulation methods. Most used are:  
 `copy` - to copy a file to another folder  
 `stringToFile` - to write any text to a file  
 `byteArrayToFile` - byte[] usually is JPEG/PNG image representation  

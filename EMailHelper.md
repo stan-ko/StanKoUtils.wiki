@@ -1,6 +1,6 @@
 Basically its a set of handy methods to prepare an E-Mail using standard Android **Intent.**
 
-**`public static boolean isValidEmail(String emailAddressToCheck)`**, boolean, returns true if given String might be a valid E-Mail address. Based on standard pattern.
+**`public static boolean isValidEmail(String emailAddressToCheck)`**, returns true if given String might be a valid E-Mail address. Based on standard pattern.
 
 Sending E-Mails methods with variety sets of parameters.
 

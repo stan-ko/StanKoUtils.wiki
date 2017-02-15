@@ -1,11 +1,11 @@
 A set of handy file(s) and folder(s) manipulation methods. Most used are:
-copy - to copy a file to another folder
-stringToFile - to write any text to a file
-byteArrayToFile - byte[] usually is JPEG/PNG image representation
-makeDirsForFile - ensure all folders of file's path has been created
-isReadable - ensures that given file could be read (really has READ access)
-isWritable - ensures that given file could be written (really has WRITE access)
-deleteFiles - used to empty some folder, usually app's temp files or cache folder
+`copy` - to copy a file to another folder  
+`stringToFile` - to write any text to a file  
+`byteArrayToFile` - byte[] usually is JPEG/PNG image representation  
+`makeDirsForFile` - ensure all folders of file's path has been created  
+`isReadable` - ensures that given file could be read (really has READ access)  
+`isWritable` - ensures that given file could be written (really has WRITE access)  
+`deleteFiles` - used to empty some folder, usually app's temp files or cache folder  
 
 Methods has been optimized for Samsung smartphones (contains a workaround for ENOENT error).
 

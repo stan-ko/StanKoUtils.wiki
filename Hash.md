@@ -1,4 +1,4 @@
-The Hash class is intended to wrap hash (MD5 or SHA1) calculating methods. Hash could be calculated for string/text, byte-array, file or a stream. Also application SHA1 could be retrieved using `getAppKeyHash()` method. Methods `checkMD5()` and `checkSHA()` could be used to check if no file modifications has been made since you stored its MD5 hash. Methods `isValidSHA1()`/`isValidMD5()` could be used to check if given string is a valid hash string.
+The Hash class is intended to wrap hash (MD5 or SHA1) calculating methods. Hash could be calculated for string/text, byte-array, file or a stream. Also application SHA1 could be retrieved using `getAppKeyHash()` method. Methods `checkMD5()` and `checkSHA()` could be used to check if no file modifications has been made since the time you stored its hash. Methods `isValidSHA1()`/`isValidMD5()` could be used to check if given string is a valid hash string.
 
     public static String getMD5(final byte[] bytes)  
 Calculates MD5 hash of a given byte array.

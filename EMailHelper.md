@@ -75,3 +75,8 @@ Starts EMail intent with filled by given receiver (one), subject, text and Files
                                  final File... files) 
 
 Starts E-Mail intent with filled by given receivers (array), subject, text and array of files as attachments. `pickerTitle` is a title of E-Mail app picker/chooser. `securityErrorMessage` - custom message shown in case of security exception, `noAssociatedAppErrorMessage` - custom message shown in case of no E-Mail app could be found.
+
+Default messages for Picker Title, SecurityException and No App are:
+"Send EMail using:" // Email app Picker Title 
+"Sending EMail has been forbidden by permissions" // SecurityException
+"No EMail app has been found" // no Email app installed

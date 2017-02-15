@@ -1,122 +1,83 @@
 public class IntentHelper {
 
     public static boolean openUrlInBrowser(final Context context, final String url)
+Opens geven url in an external browser like Google Chrome or any other chosen by user in a picker browser if there are more than 1 installed. Returns false in case of SecurityException or no browser app could be found at all.
 
-    /***
-     * Android L (lollipop, API 21) introduced a new problem when trying to invoke implicit intent,
-     * "java.lang.IllegalArgumentException: Service Intent must be explicit"
-     * <p/>
-     * If you are using an implicit intent, and know only 1 target would answer this intent,
-     * This method will help you turn the implicit intent into the explicit form.
-     * <p/>
-     * Inspired from SO answer: http://stackoverflow.com/a/26318757/1446466
-     *
-     * @param context
-     * @param implicitIntent - The original implicit intent
-     * @return Explicit Intent created from the implicit original intent
-     */
+
     public static Intent getExplicitIntent(Context context, Intent implicitIntent) {
+Android L (lollipop, API 21) introduced a new problem when trying to invoke implicit intent,  
+"java.lang.IllegalArgumentException: Service Intent must be explicit"  
+If you are using an implicit intent, and know only 1 target would answer this intent,  
+This method will help you turn the implicit intent into the explicit form.  
+Inspired by SO answer: http://stackoverflow.com/a/26318757/1446466  
 
-    /**
-     * Starts EMail intent with filled by given receiver, subject and text
-     *
-     * @param context
-     * @param receivers
-     * @param subject
-     * @param text
-     */
+
+
     public static void shareByEmail(final Context context,
                                     final String[] receivers,
                                     final String subject,
                                     final String text,
                                     String pickerTitle,
                                     String securityExceptionMessage,
-                                    String noAssociatedAppErrorMessage
-    ) {
-        EMailHelper.sendEmail(context,
-                receivers,
-                subject,
-                text,
-                pickerTitle,
-                securityExceptionMessage,
-                noAssociatedAppErrorMessage);
-    }
+                                    String noAssociatedAppErrorMessage)  
+Starts EMail intent with filled by given receiver, subject and text, uses EMailHelper.sendEmail() method.
+
+
 
     public static void shareByEmail(final Context context,
                                     final String subject,
                                     final String text,
                                     String pickerTitle,
                                     String securityExceptionMessage,
-                                    String noAssociatedAppErrorMessage
-    ) {
-        EMailHelper.sendEmail(context,
-                new String[]{},
-                subject,
-                text,
-                pickerTitle,
-                securityExceptionMessage,
-                noAssociatedAppErrorMessage);
-    }
+                                    String noAssociatedAppErrorMessage)
+Starts EMail intent with filled by given receiver, subject and text, uses EMailHelper.sendEmail() method.
+
+
 
     public static void shareByEmail(final Context context,
                                     final String subject,
                                     final String text,
-                                    String pickerTitle
-    ) {
-        EMailHelper.sendEmail(context,
-                new String[]{},
-                subject,
-                text,
-                pickerTitle,
-                null,
-                null);
-    }
+                                    String pickerTitle)
+Starts EMail intent with filled by given receiver, subject and text, uses EMailHelper.sendEmail() method.
+
+
 
     public static void shareByEmail(final Context context,
                                     final String subject,
-                                    final String text
-    ) {
-        EMailHelper.sendEmail(context,
-                new String[]{},
-                subject,
-                text,
-                null,
-                null,
-                null);
-    }
+                                    final String text)
+Starts EMail intent with filled by given receiver, subject and text, uses EMailHelper.sendEmail() method.
+
+
 
     public static boolean shareText(final Context context,
-                                    final String text) {
-        return shareText(context, text, null);
-    }
+                                    final String text)
+Starts sharing intent to share a text. This Intent could be handled by any application like ES Explorer, Social Networking apps, etc.
+It creates Intent for Intent.ACTION_SEND action and puts given text as Intent.EXTRA_TEXT with type "text/plain".
+
 
     public static boolean shareText(final Context context,
                                     final String text,
                                     final String pickerTitle)
-    {
-        final Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-        if (!TextUtils.isEmpty(text))
-            sharingIntent.putExtra(Intent.EXTRA_TEXT, text);
-        sharingIntent.setType("text/plain");
-        return startIntent(context, sharingIntent, pickerTitle);
-    }
+Starts sharing intent to share a text. This Intent could be handled by any application like ES Explorer, Social Networking apps, etc.
+It creates Intent for Intent.ACTION_SEND action and puts given text as Intent.EXTRA_TEXT with type "text/plain".
+The only difference to previous method is pickerTitle - a custom application picker title
+
 
     public static boolean shareImage(final Context context,
-                                     final File imageFile) {
-        return shareImage(context, imageFile, null, null);
-    }
+                                     final File imageFile)  
+Starts sharing intent to share a text. This Intent could be handled by any application which could handle images like Social Networking apps, ES Explorer, etc.
+It creates Intent for Intent.ACTION_SEND action and puts given image file as Intent.EXTRA_STREAM with type "image/*". 
+The only difference to previous method is pickerTitle - a custom application picker title
 
     public static boolean shareImage(final Context context,
                                      final File imageFile,
                                      final String shareMessage,
-                                     final String pickerTitle) {
-        final Intent sharingIntent = new Intent(Intent.ACTION_SEND);
-        sharingIntent.setType("image/*");
-        sharingIntent.putExtra(Intent.EXTRA_STREAM, Uri.fromFile(imageFile));
-        if (!TextUtils.isEmpty(shareMessage))
-            sharingIntent.putExtra(Intent.EXTRA_TEXT, shareMessage);
-        return startIntent(context, sharingIntent, pickerTitle);
-    }
+                                     final String pickerTitle)  
+Starts sharing intent to share a text. This Intent could be handled by any application which could handle images with text message like Social Networking apps.
+It creates Intent for Intent.ACTION_SEND action and puts given image file as Intent.EXTRA_STREAM with type "image/*". The shareMessage will be added as Intent.EXTRA_TEXT with type "text/plain".
+The pickerTitle is a custom application picker title.
+
+
 
     public static boolean shareAudio(final Context context,
                                      final File messageFileMp3)

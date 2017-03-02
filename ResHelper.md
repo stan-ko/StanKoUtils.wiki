@@ -4,6 +4,12 @@ This intended to help you to access any resources from any class/instance. As yo
 
     public static String getString(final int resId, final Object... args) {
 
+    public static String[] getStringArray(final int arrayResId)  
+
+    public static String getQuantityString(final int resId, final int quantity)  
+
+    public static String getQuantityString(final int resId, final int quantity, Object... formatArgs)  
+
     public static Drawable getDrawable(final int resId) {
 
     public static int getColor(final int colorResId) {
@@ -16,8 +22,6 @@ This intended to help you to access any resources from any class/instance. As yo
 
     public static int getInteger(final int intResId)  
 
-    public static String[] getStringArray(final int arrayResId)  
-
     public static boolean getBoolean(final int booleanResId)  
 
     public static int[] getIntArray(final int arrayResId)  
@@ -25,10 +29,6 @@ This intended to help you to access any resources from any class/instance. As yo
     public static int getIdentifier(final String name, final String defType, final String defPackage)  
 
     public static InputStream openRawResource(final int rawResId)  
-
-    public static String getQuantityString(final int resId, final int quantity)  
-
-    public static String getQuantityString(final int resId, final int quantity, Object... formatArgs)  
 
     public static int getResId(final String resName, final Class<?> c)  
 

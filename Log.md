@@ -25,4 +25,4 @@ Log output will be:
 > D/MyActivity.java: onCreate():14
 > I/MyActivity.java: initUI():19: called from: MyActivity.java.onCreate():15
 
-The other handy feature of Log is that it will not display verbose, debug and info types of messages in release version, they are only for debug version. So you don't have to worry about spamming console by your release app like many other apps does. The only types applicable to release versions are error and warning - they will not be omitted.
+The other handy feature of Log is that it will not display verbose, debug and info types of messages in release version (they are only for debug builds). So you don't have to worry about spamming console by your release app like many other apps does. The only types applicable to release app versions are error and warning - they will not be omitted.

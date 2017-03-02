@@ -6,14 +6,14 @@ This class intended to help to access to external flash drive which was represen
      *
      * @return long
      */
-    public static long getAvailableSpace() {
+    public static long getAvailableSpace()  
 
     /**
      * returns External Storage Drive (SD card) root path
      *
      * @return String
      */
-    public static File getSDRootPath() {
+    public static File getSDRootPath()  
 
     /**
      * Returns a file for storing a preview of an image by its url
@@ -23,7 +23,7 @@ This class intended to help to access to external flash drive which was represen
      * @param url of image
      * @return File to save the image to or null if given url is null
      */
-    public static File getFileForPreviewImageCaching(final URL url) {
+    public static File getFileForPreviewImageCaching(final URL url)  
 
     /**
      * Returns a file for storing a preview of an image by its url
@@ -33,7 +33,7 @@ This class intended to help to access to external flash drive which was represen
      * @param sURL - String url of image
      * @return File to save the image to or null if given url is null
      */
-    public static File getFileForPreviewImageCaching(final String sURL) {
+    public static File getFileForPreviewImageCaching(final String sURL)  
 
     /**
      * Returns a file to store downloading image to. The file name is
@@ -43,7 +43,7 @@ This class intended to help to access to external flash drive which was represen
      * @param url - of an image
      * @return
      */
-    public static File getFileForImageCaching(final URL url) {
+    public static File getFileForImageCaching(final URL url)  
 
     /**
      * Returns a file to store downloading image to. The file name is
@@ -53,7 +53,7 @@ This class intended to help to access to external flash drive which was represen
      * @param sURL - String url of an image
      * @return
      */
-    public static File getFileForImageCaching(final String sURL) {
+    public static File getFileForImageCaching(final String sURL)  
 
     /**
      * Checks if given image was already cached/stored. File name is
@@ -63,7 +63,7 @@ This class intended to help to access to external flash drive which was represen
      * @param url of an image
      * @return true if file with such name exists of false otherwise
      */
-    public static boolean isImageCached(final URL url) {
+    public static boolean isImageCached(final URL url)  
 
     /**
      * Checks if given image was already cached/stored. File name is
@@ -73,7 +73,7 @@ This class intended to help to access to external flash drive which was represen
      * @param sURL - String url of an image
      * @return true if file with such name exists of false otherwise
      */
-    public static boolean isImageCached(final String sURL) {
+    public static boolean isImageCached(final String sURL)  
 
     /**
      * Generates a temporary file ensuring its path exists (mkdirs)
@@ -85,7 +85,7 @@ This class intended to help to access to external flash drive which was represen
      * @return
      */
 
-    public static File getTempFile(String fileExtension) {
+    public static File getTempFile(String fileExtension)  
     /**
      * Generates a temporary file ensuring its path exists (mkdirs)
      * Its path leads to an External Storage Drive if drive is available
@@ -93,7 +93,7 @@ This class intended to help to access to external flash drive which was represen
      *
      * @return
      */
-    public static File getTempFile() {
+    public static File getTempFile()  
 
     /**
      * Stores/caches the image on SD card using URL to generate
@@ -103,7 +103,7 @@ This class intended to help to access to external flash drive which was represen
      * @param img
      * @return boolean success
      */
-    public static boolean saveImage(final String sURL, final byte[] img) {
+    public static boolean saveImage(final String sURL, final byte[] img)  
 
     /**
      * method returns prepared file name based on MD5 of it's URL
@@ -111,7 +111,7 @@ This class intended to help to access to external flash drive which was represen
      * @param sURL
      * @return
      */
-    private static File getFile(final String sURL) {
+    private static File getFile(final String sURL)  
 
     /**
      * Generates a file to store image preview to. Basically it
@@ -121,47 +121,47 @@ This class intended to help to access to external flash drive which was represen
      * @param sURL
      * @return File to store image preview to or null if sURL is null
      */
-    private static File getPreviewFile(final String sURL) {
+    private static File getPreviewFile(final String sURL)  
 
     /**
      * Checks if SD card available
      *
      * @return boolean
      */
-    public static boolean isExternalStorageAvailable() {
+    public static boolean isExternalStorageAvailable()  
 
-    public static boolean isExternalStorageWritePermissionGranted() {
+    public static boolean isExternalStorageWritePermissionGranted()  
 
-    public static boolean isExternalStorageReadPermissionGranted() {
+    public static boolean isExternalStorageReadPermissionGranted()  
 
-
-    /**
-     * Checks if SD card available to read from
-     *
-     * @return boolean
-     */
-    public static boolean isReadable() {
 
     /**
      * Checks if SD card available to read from
      *
      * @return boolean
      */
-    public static boolean isExternalStorageReadable() {
+    public static boolean isReadable()  
+
+    /**
+     * Checks if SD card available to read from
+     *
+     * @return boolean
+     */
+    public static boolean isExternalStorageReadable()  
 
     /**
      * Checks if SD card available to write to
      *
      * @return boolean
      */
-    public static boolean isWriteable() {
+    public static boolean isWriteable()  
 
     /**
      * Checks if SD card available to write to
      *
      * @return boolean
      */
-    public static boolean isExternalStorageWritable() {
+    public static boolean isExternalStorageWritable()  
 
     /**
      * method used to clear/empty the cache by deleting stored/cached images
@@ -170,7 +170,7 @@ This class intended to help to access to external flash drive which was represen
      *
      * @return boolean success
      */
-    public static boolean clearImagesCache() {
+    public static boolean clearImagesCache()  
 
     /**
      * method used to clear/empty the cache by deleting stored/cached files (images)
@@ -178,14 +178,14 @@ This class intended to help to access to external flash drive which was represen
      *
      * @return boolean success
      */
-    public static boolean clearCacheFilesOnly() {
+    public static boolean clearCacheFilesOnly()  
 
     /**
      * method used to clear/empty the cache by deleting all of stored files and dirs
      *
      * @return boolean success
      */
-    public static boolean clearCacheFilesAndDirs() {
+    public static boolean clearCacheFilesAndDirs()  
 
     /**
      * Returns a temporary directory (app cache directory) on External Storage Drive
@@ -195,7 +195,7 @@ This class intended to help to access to external flash drive which was represen
      *
      * @return File or null if class wasn't initialized previously
      */
-    public static File getTempDir() {
+    public static File getTempDir()  
 
     /**
      * Returns a temporary directory (app cache directory) on External Storage Drive
@@ -205,7 +205,7 @@ This class intended to help to access to external flash drive which was represen
      *
      * @return File or null if class wasn't initialized previously
      */
-    public static File getCacheDir() {
+    public static File getCacheDir()  
 
     /**
      * Returns a temporary directory (app cache directory) on External Storage Drive
@@ -215,7 +215,7 @@ This class intended to help to access to external flash drive which was represen
      *
      * @return File or null if class wasn't initialized previously
      */
-    public static File getCacheDir(Context context) {
+    public static File getCacheDir(Context context)  
 
     public static String[] getAPKExpansionFiles(final int mainVersion, final int patchVersion) {
 
@@ -231,7 +231,7 @@ This class intended to help to access to external flash drive which was represen
      */
     public static String[] getAPKExpansionFiles(final Context context, final int mainVersion, final int patchVersion) {
 
-    public static File getAPKExpansionFile(int mainVersion) {
+    public static File getAPKExpansionFile(int mainVersion)  
 
     /**
      * Returns the expansion file by its mainVersion
@@ -241,14 +241,14 @@ This class intended to help to access to external flash drive which was represen
      * @param mainVersion target Main version
      * @return
      */
-    public static File getAPKExpansionFile(Context context, int mainVersion) {
+    public static File getAPKExpansionFile(Context context, int mainVersion)  
 
     /**
      * Returns a set of found external paths
      *
      * @return
      */
-    public static HashSet<String> getExternalMounts() {
+    public static HashSet<String> getExternalMounts()  
 
     /**
      * Returns all available SD-Cards in the system (including emulated)
@@ -259,6 +259,4 @@ This class intended to help to access to external flash drive which was represen
      *
      * @return paths to all available SD-Cards in the system (include emulated)
      */
-    public static HashSet<String> getStorageDirectories() {
-
-    private static void initOnDemand() {
+    public static HashSet<String> getStorageDirectories()  

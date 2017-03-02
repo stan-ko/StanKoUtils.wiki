@@ -2,7 +2,7 @@ This intended to help you to access any resources from any class/instance. As yo
     
     public static String getString(final int resId)
 
-    public static String getString(final int resId, final Object... args) {
+    public static String getString(final int resId, final Object... args) 
 
     public static String[] getStringArray(final int arrayResId)  
 
@@ -10,9 +10,9 @@ This intended to help you to access any resources from any class/instance. As yo
 
     public static String getQuantityString(final int resId, final int quantity, Object... formatArgs)  
 
-    public static Drawable getDrawable(final int resId) {
+    public static Drawable getDrawable(final int resId) 
 
-    public static int getColor(final int colorResId) {
+    public static int getColor(final int colorResId) 
 
     public static float getDimension(final int dimensResId)  
 

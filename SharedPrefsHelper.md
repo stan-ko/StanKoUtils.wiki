@@ -3,7 +3,10 @@ It is a most used class which wraps SharedPreferences operations. While standard
     public static boolean put(String theKey, Object value)  
     public static boolean save(String theKey, Object value)  
 
-where value is any supported data type value.  
+where value is any supported data type value. Also map of key/value supported, so you could save like a bundle with different supported types of data:
+  
+    public static boolean save(final Map<String, Object> keysAndValues)  
+
 
 To get stored data back you need to call one of methods corresponding to stored data type, they are:
 

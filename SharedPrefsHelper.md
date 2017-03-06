@@ -1,6 +1,6 @@
 It is a most used class which wraps SharedPreferences operations. While standard SharedPreferences supports only Float, this class supports Doubles storing/reading as well. Also it supports storing/reading Objects implementing Serializable interface. Basicly to store data you need to call one of following methods (there is no difference, only method name differs):  
-    public static boolean put(String theKey, Object value)  
-    public static boolean save(String theKey, Object value)  
+     public static boolean put(String theKey, Object value)  
+     public static boolean save(String theKey, Object value)  
 where value is any supported data type value.  
 Now to get saved data back you need to call one of methods corresponding to stored data type, they are:
     public static String getString(final String theKey) //null will be used as the default value  

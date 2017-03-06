@@ -4,7 +4,8 @@ It is a most used class which wraps SharedPreferences operations. While standard
     public static boolean save(String theKey, Object value)  
 
 where value is any supported data type value.  
-Now to get saved data back you need to call one of methods corresponding to stored data type, they are:
+
+To get stored data back you need to call one of methods corresponding to stored data type, they are:
 
     public static String getString(final String theKey) //null will be used as the default value  
     public static String getString(final String theKey, final String defaultValue)  

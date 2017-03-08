@@ -18,6 +18,6 @@ StanKoUtils has many different helpful tools, most used are:
 
 [ImageUtils](https://github.com/stan-ko/StanKoUtils/wiki/ImageUtils) has numerous Bitmap transformations methods like resize, convert to Drawable, take a screenshot of a single View or the whole Activity's screen, Bitmap image info, convert color image to B&W etc.
 
-SharePrefs
+[SharedPrefsHelper](https://github.com/stan-ko/StanKoUtils/wiki/SharedPrefsHelper) provides wrapper methods for Android SharedPrefences class.
 
 The network package contains Networking helpers like Internet connection listener and host (handy for client-server apps) availability checking.

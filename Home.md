@@ -6,7 +6,7 @@ ImageUtils has a numerous of methods of Bitmap transformations like resize, conv
 
 [EmailHelper](https://github.com/stan-ko/StanKoUtils/wiki/EMailHelper) contains handy methods like email address validation and sending email Intents generators.
 
-Hash contains methods of MD5 calculation of different sources like String, File or Stream.
+[Hash](https://github.com/stan-ko/StanKoUtils/wiki/Hash) contains methods of MD5 calculation of different sources like String, File or Stream.
 
 IntentHelper has methods of Intent generators to open given url in external browser.
 

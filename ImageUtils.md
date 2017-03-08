@@ -2,6 +2,7 @@ ImageUtils has many image (basically Bitmap) transformation methods which are no
 However it also contains many other useful methods, like getting Bitmap information, converting color image to to Black&White, getting screenshot of an Activity or a particular View, rotate image by EXIF and other.
 
 FOA it has internal class BitmapInfo which provides image size and orientation information. It has following description fields:  
+
         float height  
         float width  
         boolean hasPortraitOrientation  
@@ -51,213 +52,17 @@ targetFilePath must represent a path to a target file, new File(targetFilePath) 
 Resulting file will be of JPEG format of 99% quality. If an image is too big to fit in RAM and OOM Exception will be thrown, this method caches it with no result. Its too bad but modern cameras has 8MPx, 13MPx or even more MPx and it has 2-4GB or RAM, but the way Android functions hardware RAM means almost nothing and firmware setting of application heap size applies in such case. This means that application are limited in RAM by manufacturers, and it could be 32Mb per application. There is no way to be able to handle 8MPx image having limit of 32Mb RAM per application. The only solution here is to use some NDK library like [ImageMagick](https://github.com/paulasiimwe/Android-ImageMagick) which could be unable to handle too big images as well.
 
     public static int getExifRotateAngle(final File targetFile)  
-Returns Rotate angle of an image.
-        try {
-            final ExifInterface exifReader = new ExifInterface(targetFile.getAbsolutePath());
-            final int orientation = exifReader.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
-            return getExifRotateAngle(orientation);
-        } catch (Exception e) {
-            // like there is no EXIF support?
-            Log.e(TAG, e);
-        }
+Returns Rotate angle of an image which is on the following: 0, 90, 180, 270. Samsung/LG EXIF bug is here.
+    public static float getExifRotateAngle(Context context, Uri uri)  
+Unlike the previous method this has a workaround for Samsung/LG EXIF bug and it may work for such devices.
 
-        return 0;
-    }
+    public static Bitmap getRotatedBitmapByExif(final String targetFilePath)  
+    public static Bitmap getRotatedBitmapByExif(final File targetFile)  
+    public static Bitmap getRotatedBitmapByExif(final String targetFilePath, final int maxSideSize)  
+returns rotated by EXIF image from file.  
+    public static Bitmap getRotatedBitmapByExif(final File targetFile, final int maxSideSize)  
+    public static Bitmap getRotatedBitmapByExif(final Context context, final Uri targetUri, final int maxSideSize)  
 
-    private static int getExifRotateAngle(final int orientation) {
-        switch (orientation) {
-            case ExifInterface.ORIENTATION_ROTATE_90:
-                return 90;
-
-            case ExifInterface.ORIENTATION_ROTATE_180:
-                return 180;
-
-            case ExifInterface.ORIENTATION_ROTATE_270:
-                return 270;
-
-            default: // ExifInterface.ORIENTATION_NORMAL
-                return 0;
-        }
-    }
-
-    public static Bitmap getRotatedBitmapByExif(final String targetFilePath) {
-        if (targetFilePath == null || targetFilePath.length() == 0) {
-            Log.e("File is not readable! " + targetFilePath);
-            return null;
-        }
-        return getRotatedBitmapByExif(new File(targetFilePath));
-    }
-
-    public static Bitmap getRotatedBitmapByExif(final File targetFile) {
-
-        if (!FileUtils.isReadable(targetFile)) {
-            Log.e("File is not readable! " + targetFile);
-            return null;
-        }
-
-        Bitmap bitmap = null;
-        // определяем необходимость поворота фотки
-        try {
-            final Matrix matrix = new Matrix();
-            final int rotateAngle = getExifRotateAngle(targetFile);
-            boolean isRotationNeeded = rotateAngle > 0;
-            if (isRotationNeeded) {
-                matrix.postRotate(rotateAngle);
-            }
-
-            BitmapFactory.Options bmfOtions = new BitmapFactory.Options();
-            bmfOtions.inPurgeable = true;
-
-            if (isRotationNeeded) {
-                FileInputStream fileInputStream = null;
-                FileDescriptor fileDescriptor = null;
-                try {
-                    fileInputStream = new FileInputStream(targetFile);
-                    try {
-                        fileDescriptor = fileInputStream.getFD();
-                    } catch (IOException ignored) {
-                    }
-
-                    if (fileDescriptor != null)
-                        bitmap = BitmapFactory.decodeFileDescriptor(fileDescriptor, null, bmfOtions);
-                    else
-                        bitmap = BitmapFactory.decodeStream(fileInputStream, null, bmfOtions);
-                } catch (FileNotFoundException e) {
-                } finally {
-                    if (fileInputStream != null)
-                        try {
-                            fileInputStream.close();
-                        } catch (IOException e) {
-                        }
-                }
-                if (bitmap != null)
-                    bitmap = Bitmap.createBitmap(bitmap, 0, 0, bitmap.getWidth(), bitmap.getHeight(), matrix, true);
-            } else {
-                FileInputStream fileInputStream = null;
-                FileDescriptor fileDescriptor = null;
-                try {
-                    fileInputStream = new FileInputStream(targetFile);
-                    try {
-                        fileDescriptor = fileInputStream.getFD();
-                    } catch (IOException ignored) {
-                    }
-
-                    if (fileDescriptor != null)
-                        bitmap = BitmapFactory.decodeFileDescriptor(fileDescriptor, null, bmfOtions);
-                    else
-                        bitmap = BitmapFactory.decodeStream(fileInputStream, null, bmfOtions);
-                } catch (FileNotFoundException e) {
-                } finally {
-                    if (fileInputStream != null)
-                        try {
-                            fileInputStream.close();
-                        } catch (IOException e) {
-                        }
-                }
-            }
-
-        } catch (Exception e) {
-            // like there is no EXIF support?
-            Log.e("ImageUtils", e);
-        } catch (Throwable e) {
-            // Out of stupid vedroid's memory
-            Log.e("ImageUtils", e.toString());
-        }
-
-        return bitmap;
-    }
-
-    public static Bitmap getRotatedBitmapByExif(final String targetFilePath, final int maxSideSize) {
-        if (targetFilePath == null || targetFilePath.length() == 0) {
-            Log.e("File is not readable! " + targetFilePath);
-            return null;
-        }
-        return getRotatedBitmapByExif(new File(targetFilePath), maxSideSize);
-    }
-
-    public static Bitmap getRotatedBitmapByExif(final File targetFile, final int maxSideSize) {
-
-        if (!FileUtils.isReadable(targetFile)) {
-            Log.e("File is not readable! " + targetFile);
-            return null;
-        }
-
-        Bitmap bitmap = null;
-        // определяем необходимость поворота фотки
-        try {
-            final int rotateAngle = getExifRotateAngle(targetFile);
-            boolean isRotationNeeded = rotateAngle > 0;
-            if (isRotationNeeded) {
-                bitmap = getRotatedBitmapByAngle(getBitmapFromFile(targetFile, maxSideSize), rotateAngle);
-            } else {
-                bitmap = getBitmapFromFile(targetFile, maxSideSize);
-            }
-        } catch (Exception e) {
-            // like there is no EXIF support?
-            Log.e("ImageUtils", e);
-        } catch (Throwable e) {
-            // Out of stupid vedroid's memory
-            Log.e("ImageUtils", e.toString());
-        }
-
-        return bitmap;
-    }
-
-    public static Bitmap getRotatedBitmapByExif(final Context context, final Uri targetUri, final int maxSideSize) {
-
-        Bitmap bitmap = null;
-        // определяем необходимость поворота фотки
-        try {
-            final int rotateAngle = (int) getExifRotateAngle(context, targetUri);
-            boolean isRotationNeeded = rotateAngle > 0;
-            final File targetFile = FileUtils.getFileFromUri(context, targetUri);
-            if (!FileUtils.isReadable(targetFile)) {
-                Log.e("File is not readable! " + targetFile);
-                return null;
-            }
-            if (isRotationNeeded) {
-                bitmap = getRotatedBitmapByAngle(getBitmapFromFile(targetFile, maxSideSize), rotateAngle);
-            } else {
-                bitmap = getBitmapFromFile(targetFile, maxSideSize);
-            }
-        } catch (Exception e) {
-            // like there is no EXIF support?
-            Log.e("ImageUtils", e);
-        } catch (Throwable e) {
-            // Out of stupid vedroid's memory
-            Log.e("ImageUtils", e.toString());
-        }
-
-        return bitmap;
-    }
-
-    public static float getExifRotateAngle(Context context, Uri uri) {
-        try {
-            if (uri.getScheme().equals("content")) {
-                //From the media gallery
-                String[] projection = {MediaStore.Images.ImageColumns.ORIENTATION};
-                final Cursor cursor = context.getContentResolver().query(uri, projection, null, null, null);
-                int value = 0;
-                if (cursor != null) {
-                    if (cursor.moveToFirst())
-                        value = cursor.getInt(0);
-                    cursor.close();
-                }
-                return value;
-            } else if (uri.getScheme().equals("file")) {
-                //From a file saved by the camera
-                final ExifInterface exifReader = new ExifInterface(uri.getPath());
-                final int orientation = exifReader.getAttributeInt(ExifInterface.TAG_ORIENTATION, 1);
-                final int rotateAngle = getExifRotateAngle(orientation);
-                return rotateAngle;
-            }
-            return 0;
-
-        } catch (Exception e) {
-            e.printStackTrace();
-            return 0;
-        }
-    }
 
     /**
      * Returns scaled (stretched) @Bitmap from source bitmap using parameter maxSideSize

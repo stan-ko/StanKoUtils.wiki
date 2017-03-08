@@ -1,6 +1,8 @@
-Welcome to the StanKoUtils wiki!
+Welcome to the StanKoUtils wiki!  
 
-ImageUtils has a numerous of methods of Bitmap transformations like resize, convert to Drawable, take a screenshot of a single View or the whole Activity's screen, Bitmap image info, convert color image to B&W etc.
+StanKoUtils has many different helpful tools, most used are:
+
+ImageUtils has numerous Bitmap transformations methods like resize, convert to Drawable, take a screenshot of a single View or the whole Activity's screen, Bitmap image info, convert color image to B&W etc.
 
 [ViewSizeHelper](https://github.com/stan-ko/StanKoUtils/wiki/ViewSizeHelper) is used the most. Its based on GlobalLayoutTreeObserver and returns a given view's height and width via IViewSize interface. Its an async method because GlobalLayoutTreeObserver is.
 

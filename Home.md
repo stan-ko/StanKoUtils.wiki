@@ -14,7 +14,7 @@ StanKoUtils has many different helpful tools, most used are:
 
 [FileUtils](https://github.com/stan-ko/StanKoUtils/wiki/FileUtils) contains methods to work with Files and includes workaround for Samsung devices (ENOENT Error).
 
-FontHelper
+[FontsHelper](https://github.com/stan-ko/StanKoUtils/wiki/FontsHelperBase) helps to apply custom fonts to TextView (including EditText, Button etc) widgets
 
 [ImageUtils](https://github.com/stan-ko/StanKoUtils/wiki/ImageUtils) has numerous Bitmap transformations methods like resize, convert to Drawable, take a screenshot of a single View or the whole Activity's screen, Bitmap image info, convert color image to B&W etc.
 

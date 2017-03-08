@@ -2,7 +2,7 @@ Welcome to the StanKoUtils wiki!
 
 ImageUtils has a numerous of methods of Bitmap transformations like resize, convert to Drawable, take a screenshot of a single View or the whole Activity's screen, Bitmap image info, convert color image to B&W etc.
 
-ViewSizeHelper is used the most. Its based on GlobalLayoutTreeObserver and returns a given view's height and width via IViewSize interface. Its an async method because GlobalLayoutTreeObserver is.
+[ViewSizeHelper](https://github.com/stan-ko/StanKoUtils/wiki/ViewSizeHelper)ViewSizeHelper is used the most. Its based on GlobalLayoutTreeObserver and returns a given view's height and width via IViewSize interface. Its an async method because GlobalLayoutTreeObserver is.
 
 EmailHelper contains handy methods like email address validation and sending email Intents generators.
 

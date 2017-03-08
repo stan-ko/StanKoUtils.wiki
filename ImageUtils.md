@@ -21,18 +21,18 @@ Assume you has a bitmap with h=200 px and w=400 px and you want to downsize it b
 And here are methods returning BitmapInfo in different ways (source):  
 
     public static BitmapInfo getBitmapInfoFromFile(final File bitmapFile)  
-    public static BitmapInfo getBitmapInfoFromResId(final int bitmapResId) - uses **Inintializer** Context!  
+    public static BitmapInfo getBitmapInfoFromResId(final int bitmapResId) - uses Inintializer Context!  
     public static BitmapInfo getBitmapInfoFromResId(final int bitmapResId, final Context context)  
     public static BitmapInfo getBitmapInfoFromStream(final InputStream inputStream)  
-    public static BitmapInfo getBitmapInfoFromUri(final Uri uri) - uses **Inintializer** Context!
+    public static BitmapInfo getBitmapInfoFromUri(final Uri uri) - uses Inintializer Context!
     public static BitmapInfo getBitmapInfoFromUri(final Uri uri, final Context context)  
     public static BitmapInfo getBitmapInfoFromUri(final Uri uri, final ContentResolver contentResolver)  
-    public static BitmapInfo getBitmapInfoFromResources(final int bitmapResId) - uses **Initializer** Context!  
+    public static BitmapInfo getBitmapInfoFromResources(final int bitmapResId) - uses Initializer Context!  
     public static BitmapInfo getBitmapInfoFromResources(final Context context, final int bitmapResId) 
     public static BitmapInfo getBitmapInfoFromResources(final Resources resources, final ContentResolver contentResolver, final int bitmapResId) 
 
-Getting Bitmap from different sources reducing RAM consumption methods, basically they all ends up with BitmapFactory.decode()):
-
+Getting Bitmap from different sources reducing RAM consumption methods, basically they all ends up with BitmapFactory.decode()):  
+  
     public static Bitmap getBitmapFromFile(final String bitmapFile)  
 bitmapFile represents path to a file, new File(bitmapFile) will be applied  
     public static Bitmap getBitmapFromFile(final File bitmapFile)  

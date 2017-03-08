@@ -47,8 +47,8 @@ In case if sideSizeLimit is omitted or 0 device screen parameters will be used b
 Following methods works with EXIF image information. Warning: Samsung and LG devices cameras has a bug resulting in wrong EXIF information.  
 
     public static boolean rotateBitmapByExifAndSave(final String targetFilePath)  
-targetFilePath must represent a path to a target file, new File(targetFilePath) will be applied.  
     public static boolean rotateBitmapByExifAndSave(final File targetFile)  
+
 Resulting file will be of JPEG format of 99% quality. If an image is too big to fit in RAM and OOM Exception will be thrown, this method caches it with no result. Its too bad but modern cameras has 8MPx, 13MPx or even more MPx and it has 2-4GB or RAM, but the way Android functions hardware RAM means almost nothing and firmware setting of application heap size applies in such case. This means that application are limited in RAM by manufacturers, and it could be 32Mb per application. There is no way to be able to handle 8MPx image having limit of 32Mb RAM per application. The only solution here is to use some NDK library like [ImageMagick](https://github.com/paulasiimwe/Android-ImageMagick) which could be unable to handle too big images as well.
 
     public static int getExifRotateAngle(final File targetFile)  

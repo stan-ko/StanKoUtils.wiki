@@ -10,7 +10,7 @@ ImageUtils has a numerous of methods of Bitmap transformations like resize, conv
 
 [IntentHelper](https://github.com/stan-ko/StanKoUtils/wiki/IntentHelper) has methods of Intent generators to open given url in external browser.
 
-FileUtils contents methods to work with Files. Its includes workaround for Samsung devices.
+[FileUtils](https://github.com/stan-ko/StanKoUtils/wiki/FileUtils) contents methods to work with Files. Its includes workaround for Samsung devices.
 
 DeviceInfo is a class which helps to get device info like its screen density, resolution, supported API/SDK. Also it helps to detect tablets.
 

@@ -52,9 +52,9 @@ Following methods works with EXIF image information. Warning: Samsung and LG dev
 Resulting file will be of JPEG format of 99% quality. If an image is too big to fit in RAM and OOM Exception will be thrown, this method caches it with false return as result. Thats too bad but modern cameras has 8MPx, 13MPx or even more MPx cameras and it has 2-4GB of RAM, but the way Android functions hardware RAM means almost nothing and firmware setting of application heap size applies. This means that application are limited in RAM by manufacturers, and it could be for instance 32Mb per application. There is no way to handle 8MPx image having limit of 32Mb RAM per application. The only solution here is to use some NDK library (because NDK layer has different rules of RAM usage) like [ImageMagick](https://github.com/paulasiimwe/Android-ImageMagick) which could be unable to handle too big images as well.
 
     public static int getExifRotateAngle(final File targetFile)  
-Returns Rotate angle of an image which is on the following: 0, 90, 180, 270. Samsung/LG EXIF bug is here.
     public static float getExifRotateAngle(Context context, Uri uri)  
-Unlike the previous method this has a workaround for Samsung/LG EXIF bug and it may work for such devices.
+
+Returns Rotate angle of an image which is on the following: 0, 90, 180, 270 (degrees). Unlike the 1st method the 2nd one has a workaround for Samsung/LG EXIF bug and it may work for such devices.
 
     public static Bitmap getRotatedBitmapByExif(final String targetFilePath)  
     public static Bitmap getRotatedBitmapByExif(final File targetFile)  
@@ -63,6 +63,9 @@ returns rotated by EXIF image from file.
     public static Bitmap getRotatedBitmapByExif(final File targetFile, final int maxSideSize)  
     public static Bitmap getRotatedBitmapByExif(final Context context, final Uri targetUri, final int maxSideSize)  
 
+Returns a Bitmap rotated regarding EXIF information. Last method has a workaround for Samsung/LG EXIF bug and it may work for such devices. Beware of OOM.
+
+Scaling (down) methods:
 
     /**
      * Returns scaled (stretched) @Bitmap from source bitmap using parameter maxSideSize

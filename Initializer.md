@@ -1,1 +1,1 @@
-To be used for lazy initialization of any any other class. Actually it stores the Application Context.
+To be used for lazy initialization of any any other class. Actually it stores the Application Context. If you don't want to init every class you want to use (DeviceInfo, SharedPrefsHelper etc) just initialize this class.

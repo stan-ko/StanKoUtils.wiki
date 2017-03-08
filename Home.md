@@ -12,6 +12,6 @@ ImageUtils has a numerous of methods of Bitmap transformations like resize, conv
 
 [FileUtils](https://github.com/stan-ko/StanKoUtils/wiki/FileUtils) contents methods to work with Files. Its includes workaround for Samsung devices.
 
-DeviceInfo is a class which helps to get device info like its screen density, resolution, supported API/SDK. Also it helps to detect tablets.
+[DeviceInfo](https://github.com/stan-ko/StanKoUtils/wiki/DeviceInfo) is a class which helps to get device info like its screen density, resolution, supported API/SDK. Also it helps to detect tablets.
 
 The network package contains Networking helpers like Internet connection listener and host (handy for client-server apps) availability checking.

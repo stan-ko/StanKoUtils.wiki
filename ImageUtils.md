@@ -1,7 +1,7 @@
 ImageUtils has many image (basically Bitmap) transformation methods which are not really needed nowadays since such image loading libraries as Glide does it for you automatically.   
 However it also contains many other useful methods, like getting Bitmap information, converting color image to to Black&White, getting screenshot of an Activity or a particular View, rotate image by EXIF and other.
 
-FOA it has internal class BitmapInfo which provides image size and orientation information. It has following description fields:  
+FOA it has internal class BitmapInfo which provides image size and orientation information (disregarding/ignoring EXIF). It has following description fields:  
 
         float height  
         float width  

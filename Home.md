@@ -8,7 +8,7 @@ StanKoUtils has many different helpful tools, most used are:
 
 [EmailHelper](https://github.com/stan-ko/StanKoUtils/wiki/EMailHelper) contains handy methods like email address validation and sending email Intents generators.
 
-[Hash](https://github.com/stan-ko/StanKoUtils/wiki/Hash) contains MD5 calculation methods of different sources like String, File or Stream.
+[Hash](https://github.com/stan-ko/StanKoUtils/wiki/Hash) contains MD5/SHA calculation methods of different sources like String, File or Stream.
 
 [IntentHelper](https://github.com/stan-ko/StanKoUtils/wiki/IntentHelper) has methods of Intent generators to open given url in external browser.
 

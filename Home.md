@@ -2,7 +2,7 @@ Welcome to the StanKoUtils wiki!
 
 StanKoUtils has many different helpful tools, most used are:
 
-ImageUtils has numerous Bitmap transformations methods like resize, convert to Drawable, take a screenshot of a single View or the whole Activity's screen, Bitmap image info, convert color image to B&W etc.
+[DeviceInfo](https://github.com/stan-ko/StanKoUtils/wiki/DeviceInfo) is a class which helps to get device info like its screen density, resolution, supported API/SDK. Also it helps to detect tablets.
 
 [ViewSizeHelper](https://github.com/stan-ko/StanKoUtils/wiki/ViewSizeHelper) is used the most. Its based on GlobalLayoutTreeObserver and returns a given view's height and width via IViewSize interface. Its an async method because GlobalLayoutTreeObserver is.
 
@@ -14,6 +14,10 @@ ImageUtils has numerous Bitmap transformations methods like resize, convert to D
 
 [FileUtils](https://github.com/stan-ko/StanKoUtils/wiki/FileUtils) contains methods to work with Files and includes workaround for Samsung devices (ENOENT Error).
 
-[DeviceInfo](https://github.com/stan-ko/StanKoUtils/wiki/DeviceInfo) is a class which helps to get device info like its screen density, resolution, supported API/SDK. Also it helps to detect tablets.
+FontHelper
+
+[ImageUtils](https://github.com/stan-ko/StanKoUtils/wiki/ImageUtils) has numerous Bitmap transformations methods like resize, convert to Drawable, take a screenshot of a single View or the whole Activity's screen, Bitmap image info, convert color image to B&W etc.
+
+SharePrefs
 
 The network package contains Networking helpers like Internet connection listener and host (handy for client-server apps) availability checking.

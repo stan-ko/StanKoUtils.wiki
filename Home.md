@@ -8,7 +8,7 @@ ImageUtils has a numerous of methods of Bitmap transformations like resize, conv
 
 [Hash](https://github.com/stan-ko/StanKoUtils/wiki/Hash) contains methods of MD5 calculation of different sources like String, File or Stream.
 
-IntentHelper has methods of Intent generators to open given url in external browser.
+[IntentHelper](https://github.com/stan-ko/StanKoUtils/wiki/IntentHelper) has methods of Intent generators to open given url in external browser.
 
 FileUtils contents methods to work with Files. Its includes workaround for Samsung devices.
 

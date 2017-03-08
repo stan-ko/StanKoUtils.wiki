@@ -36,11 +36,11 @@ Getting Bitmap from different sources reducing RAM consumption methods, basicall
     public static Bitmap getBitmapFromFile(final String bitmapFile)  
 bitmapFile represents path to a file, new File(bitmapFile) will be applied  
     public static Bitmap getBitmapFromFile(final File bitmapFile)  
-    public static Bitmap getBitmapFromFile(final String bitmapFile, final int sideSizeLimit)
-bitmapFile represents path to a file, new File(bitmapFile) will be applied    
-    public static Bitmap getBitmapFromFile(final File bitmapFile, final int sideSizeLimit) {
-    public static Bitmap getBitmapFromFile(final String bitmapFile, final int sideSizeLimit, final boolean isOptimistic)
-    public static Bitmap getBitmapFromFile(final File bitmapFile, final int sideSizeLimit, final boolean isOptimistic)
+    public static Bitmap getBitmapFromFile(final String bitmapFile, final int sideSizeLimit)  
+bitmapFile represents path to a file, new File(bitmapFile) will be applied   
+    public static Bitmap getBitmapFromFile(final File bitmapFile, final int sideSizeLimit)  
+    public static Bitmap getBitmapFromFile(final String bitmapFile, final int sideSizeLimit, final boolean isOptimistic)  
+    public static Bitmap getBitmapFromFile(final File bitmapFile, final int sideSizeLimit, final boolean isOptimistic)  
 All methods uses sideSizeLimit (0 if omitted or not declared) and isOptimistic (false if omitted or not declared) parameters. sideSizeLimit means limitation to be applied to the biggest side of resulting image. Assume you are getting image with h=800 and w=1280 using sideSizeLimit of 200 px, this limitation will be applied to width. Bitmap.decode method uses power of 2 downscale ratio, so getBitmap methods will apply scale ratio of 3, which means 8 times, so the resulting width will be 1280/8=160 px. All you need is to set corresponding scale type to the ImageView to scale up resulting image a bit (from 160 to 200).  
 Now the isOptimistic parameter means how to calculate mentioned downscale ratio. If it set to true then in this case scale ratio will be 2 which means 4, so the resulting width will be 1280/4=320 px because ratio of 3 gives result in 160 which is lower than desired size of 200 px. This results in better quality (cuz its better to place image with 360 px into ImageView container of 200 px making ImageView to downscale given image rather than place there smaller image making ImageView to upscale given image) but more RAM consumption.
 In case if sideSizeLimit is omitted or 0 device screen parameters will be used by calling DeviceInfo.getDisplayWidth() and DeviceInfo.getDisplayHeight().

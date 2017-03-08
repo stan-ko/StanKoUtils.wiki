@@ -34,10 +34,8 @@ And here are methods returning BitmapInfo in different ways (source):
 Getting Bitmap from different sources reducing RAM consumption methods, basically they all ends up with BitmapFactory.decode()):  
   
     public static Bitmap getBitmapFromFile(final String bitmapFile)   
-bitmapFile represents path to a file, new File(bitmapFile) will be applied  
     public static Bitmap getBitmapFromFile(final File bitmapFile)  
     public static Bitmap getBitmapFromFile(final String bitmapFile, final int sideSizeLimit)  
-bitmapFile represents path to a file, new File(bitmapFile) will be applied   
     public static Bitmap getBitmapFromFile(final File bitmapFile, final int sideSizeLimit)  
     public static Bitmap getBitmapFromFile(final String bitmapFile, final int sideSizeLimit, final boolean isOptimistic)  
     public static Bitmap getBitmapFromFile(final File bitmapFile, final int sideSizeLimit, final boolean isOptimistic)  

@@ -8,8 +8,9 @@ FOA it has internal class BitmapInfo which provides image size and orientation i
         boolean hasPortraitOrientation  
         boolean hasLandscapeOrientation  
         boolean hasSquareForm   
+        long sizeInBytes
 
-All fields are final so there is no getters or setters need for this class.  
+All fields are final so there is no getters need for this class.  
 
 Also it has two handy methods to get height or width of image in case of scaling with respect of image aspect ratio. They are:  
 
@@ -67,27 +68,15 @@ Returns a Bitmap rotated regarding EXIF information. Last method has a workaroun
 
 Scaling (down) methods:
 
-    /**
-     * Returns scaled (stretched) @Bitmap from source bitmap using parameter maxSideSize
-     *
-     * @param bitmap
-     * @param maxSideSize
-     * @return
-     */
-    public static Bitmap getScaledBitmap(final Bitmap bitmap, final int maxSideSize) {
-        return getScaledBitmap(bitmap, maxSideSize, true);
-    }
+    public static Bitmap getScaledBitmap(final Bitmap bitmap, final int maxSideSize)  
 
-    /**
-     * Returns scaled (stretched) @Bitmap from source bitmap using parameter maxSideSize
-     * respects bitmap's aspect ratio if doKeepAspectRatioWhileStrech==true
-     *
-     * @param bitmap
-     * @param maxSideSize
-     * @param doKeepAspectRatioWhileStrech
-     * @return
-     */
-    public static Bitmap getScaledBitmap(final Bitmap bitmap, final int maxSideSize, final boolean doKeepAspectRatioWhileStrech) {
+Returns scaled (stretched) down Bitmap from source bitmap using parameter maxSideSize which can't be 0 otherwise original Bitmap will be returned. This method keeps aspect ratio while downscaling, empty space will be filled by transparent color (alpha channel/Config.ARGB_8888). Parameter maxSideSize applies to the biggest image dimension (height or width) and if neither width nor height is greater than maxSideSize original Bitmap will be returned. And of course it is bad idea to scale image down too much, like to 10-20 px by biggest side or like. 
+
+
+    public static Bitmap getScaledBitmap(final Bitmap bitmap, final int maxSideSize, final boolean doKeepAspectRatioWhileStretch)
+
+Returns scaled (stretched) down Bitmap from source bitmap using parameter maxSideSize which can't be 0 otherwise original Bitmap will be returned. This method keeps aspect ratio while downscaling if doKeepAspectRatioWhileStretch is true, empty space will be filled by transparent color (alpha channel/Config.ARGB_8888). Otherwise Bitmap will be scaled down and then cropped to desired limit according to maxSideSize. Parameter maxSideSize applies to the biggest image dimension (height or width) and if neither width nor height is greater than maxSideSize original Bitmap will be returned. And of course it is bad idea to scale image down too much, like to 10-20 px by biggest side or like. 
+
 
         // default image
         if (bitmap == null || maxSideSize == 0)

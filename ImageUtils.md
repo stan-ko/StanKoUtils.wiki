@@ -19,6 +19,12 @@ Also it has two handy methods to get height or width of image in case of scaling
 
 Assume you has a bitmap with h=200 px and w=400 px and you want to downsize it by height to fit to your image list, which has max height of 150 px (determined at runtime), so to get corresponding width you call getWidthByHeight(150) and 300 will be returned in this case.
 
+Method calculates given Bitmap size (used in BitmapInfo for sizeInBytes field):
+
+    public static int getBitmapSizeInBytes(final Bitmap bitmap)  
+
+Returns size of a bitmap in bytes, depends to API level, has 3 ways to calculate: prior HONEYCOMB_MR1, prior KITKAT and KITKAT and higher.
+
 And here are methods returning BitmapInfo in different ways (source):  
 
     public static BitmapInfo getBitmapInfoFromFile(final File bitmapFile)  
@@ -66,242 +72,37 @@ returns rotated by EXIF image from file.
 
 Returns a Bitmap rotated regarding EXIF information. Last method has a workaround for Samsung/LG EXIF bug and it may work for such devices. Beware of OOM.
 
-Scaling (down) methods:
+Scaling/resize methods:
 
-    public static Bitmap getScaledBitmap(final Bitmap bitmap, final int maxSideSize)  
+    public static Bitmap getSquareBitmap(final Bitmap bitmap, final int maxSideSize)  
 
-Returns scaled (stretched) down Bitmap from source bitmap using parameter maxSideSize which can't be 0 otherwise original Bitmap will be returned. This method keeps aspect ratio while downscaling, empty space will be filled by transparent color (alpha channel/Config.ARGB_8888). Parameter maxSideSize applies to the biggest image dimension (height or width) and if neither width nor height is greater than maxSideSize original Bitmap will be returned. And of course it is bad idea to scale image down too much, like to 10-20 px by biggest side or like. 
-
-
-    public static Bitmap getScaledBitmap(final Bitmap bitmap, final int maxSideSize, final boolean doKeepAspectRatioWhileStretch)
-
-Returns scaled (stretched) down Bitmap from source bitmap using parameter maxSideSize which can't be 0 otherwise original Bitmap will be returned. This method keeps aspect ratio while downscaling if doKeepAspectRatioWhileStretch is true, empty space will be filled by transparent color (alpha channel/Config.ARGB_8888). Otherwise Bitmap will be scaled down and then cropped to desired limit according to maxSideSize. Parameter maxSideSize applies to the biggest image dimension (height or width) and if neither width nor height is greater than maxSideSize original Bitmap will be returned. And of course it is bad idea to scale image down too much, like to 10-20 px by biggest side or like. 
+Returns square scaled (stretched) down  Bitmap from source bitmap using parameter maxSideSize, which can't be 0 otherwise original Bitmap will be returned. This method keeps aspect ratio while downscaling, empty space will be filled by transparent color (alpha channel/Config.ARGB_8888). Parameter maxSideSize applies to the biggest image dimension (height or width) and if neither width nor height is greater than maxSideSize original Bitmap will be returned. And of course it is bad idea to scale image down too much, like to 10-20 px by biggest side or like. 
 
 
-        // default image
-        if (bitmap == null || maxSideSize == 0)
-            return null;
+    public static Bitmap getSquareBitmap(final Bitmap bitmap, final int maxSideSize, final boolean doKeepAspectRatioWhileStretch)
 
-        final int maxSideSize4Icon = maxSideSize;
-        final int width = bitmap.getWidth();
-        final int height = bitmap.getHeight();
-        if (width <= maxSideSize4Icon && height <= maxSideSize4Icon)
-            return bitmap;
-
-        if (doKeepAspectRatioWhileStrech) {
-            final float aspectRatio = (float) maxSideSize4Icon / (float) ((height > width) ? height : width);
-            final int scaleHeight = (int) (height * aspectRatio);
-            final int scaleWidth = (int) (width * aspectRatio);
-            final Bitmap resizedIcon = Bitmap.createBitmap(maxSideSize4Icon, maxSideSize4Icon, Config.ARGB_8888);
-            resizedIcon.eraseColor(Color.TRANSPARENT);
-            final int deltaW = (maxSideSize4Icon - scaleWidth) / 2;
-            final int deltaH = (maxSideSize4Icon - scaleHeight) / 2;
-
-            final RectF outRect = new RectF(deltaW, deltaH, scaleWidth + deltaW, scaleHeight + deltaH);
-            final Canvas canvas = new Canvas(resizedIcon);
-            canvas.drawBitmap(bitmap, null, outRect, null);
-            return resizedIcon;
-        } else {
-            //bm.recycle();
-            //makes square image/ Center crop!!!
-            final boolean isLandscapeImage = width >= height;
-//			if (isLandscapeImage)
-//				return  Bitmap.createBitmap( bm, width/2 - height/2, 0, height, height );
-//			else
-//				return  Bitmap.createBitmap( bm, 0, height/2 - width/2, width, width );
-
-            Matrix matrix = new Matrix();
-            float scale = isLandscapeImage ? ((float) maxSideSize) / height : ((float) maxSideSize) / width;
-            matrix.postScale(scale, scale);
-            if (isLandscapeImage)
-                return Bitmap.createBitmap(bitmap, width / 2 - height / 2, 0, height, height, matrix, true);
-            else
-                return Bitmap.createBitmap(bitmap, 0, height / 2 - width / 2, width, width, matrix, true);
-        }
-    }
+Returns square (maxSideSize x maxSideSize px) scaled down (stretched) Bitmap from given bitmap. Parameter maxSideSize can't be 0 otherwise original Bitmap will be returned. This method keeps aspect ratio while downscaling if doKeepAspectRatioWhileStretch is true, empty space will be filled by transparent color (alpha channel/Config.ARGB_8888). Otherwise Bitmap will be scaled down using Matrix and then center cropped to desired square with dimensions according to maxSideSize. Parameter maxSideSize applies to the biggest image dimension (height or width) and if neither width nor height is greater than maxSideSize original Bitmap will be returned. And of course it is bad idea to scale image down too much, like to 10-20 px by biggest side or like. 
+  
+  
+This method could be used to preview result of JPEG compression.  
+  
+    public static Bitmap getJpegFromBitmap(Bitmap bitmap, int targetJpegQuality)   
+  
+Returns Bitmap compressed to JPEG with quality of targetJpegQuality which you could set to some container, usually ImageView.  
 
 
-    /**
-     * Returns @Bitmap compressed to Jpeg with quality of targetJpegQuality
-     *
-     * @param bitmap
-     * @param targetJpegQuality
-     * @return
-     */
-    public static Bitmap getReducedQualityJpegFromBitmap(Bitmap bitmap, int targetJpegQuality) {
-        if (bitmap == null || targetJpegQuality == 0)
-            return bitmap;
-        if (targetJpegQuality > 100 || targetJpegQuality < 0)
-            targetJpegQuality = 100;
+    public static Bitmap getResizedBitmap(final Bitmap bitmap, int newHeight, int newWidth)  
+    public static Bitmap getResizedBitmapFromResources(final int bitmapResId, final int newHeight, final int newWidth)  
+    public static Bitmap getResizedBitmapFromResources(final Context context, final int bitmapResId, final int newHeight, final int newWidth)  
+    public static Bitmap getResizedBitmapFromResources(final Context context, final int bitmapResId, final int newHeight, final int newWidth, final boolean isOptimistic)  
+    public static Bitmap getResizedBitmapFromResources(final Resources resources, final ContentResolver contentResolver, final int bitmapResId, final int newHeight, final int newWidth)  
+    public static Bitmap getResizedBitmapFromResources(final Resources resources, final ContentResolver contentResolver, final int bitmapResId, final int newHeight, final int newWidth, final boolean isOptimistic)  
+   
+Returns Bitmap from Drawable resources resized to given dimensions using Matrix ignoring aspect ratio if both dimensions set to value greater than 0. Respects image aspect ratio if one of dimensions set to 0 but other set to particular value.  
+Returns null if given Bitmap is null or one dimensions is lower than 0 or both dimensions are set to 0 or Exception (like OOM) happens.
 
-        // Convert bitmap to byte array
-        ByteArrayOutputStream bos = new ByteArrayOutputStream();
-        bitmap.compress(CompressFormat.JPEG, targetJpegQuality, bos);
-        bitmap.recycle();
-        byte[] bitmapdata = bos.toByteArray();
-        bitmap = BitmapFactory.decodeByteArray(bitmapdata, 0, bitmapdata.length);
 
-        return bitmap;
-    }
 
-    @SuppressLint("NewApi")
-    /**
-     * Returns size of a bitmap in bytes
-     *
-     * @param bitmap
-     * @return
-     */
-    public static int getBitmapSizeInBytes(final Bitmap bitmap) {
-        if (bitmap == null)
-            return 0;
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.HONEYCOMB_MR1) {
-            return bitmap.getRowBytes() * bitmap.getHeight();
-        } else {
-            return bitmap.getByteCount();
-        }
-    }
-
-//	public Bitmap decodeImage(String imagePath)
-//	 {  
-//	     Bitmap bitmap=null;
-//	     try
-//	     {
-//
-//	         File file=new File(imagePath);
-//	         BitmapFactory.Options o = new BitmapFactory.Options();
-//	         o.inJustDecodeBounds = true;
-//
-//	         BitmapFactory.decodeStream(new FileInputStream(file),null,o);
-//	         final int REQUIRED_SIZE=200;
-//	         int width_tmp=o.outWidth, height_tmp=o.outHeight;
-//
-//	         int scale=1;
-//	         while(true)
-//	         {
-//	             if(width_tmp/2<REQUIRED_SIZE || height_tmp/2<REQUIRED_SIZE)
-//	             break;
-//	             width_tmp/=2;
-//	             height_tmp/=2;
-//	             scale*=2;  
-//	         }  
-//
-//	         BitmapFactory.Options options=new BitmapFactory.Options();
-//
-//	         options.inSampleSize=scale;
-//	         bitmap=BitmapFactory.decodeStream(new FileInputStream(file), null, options);
-//
-//	     }  
-//	     catch(Exception e) 
-//	     {  
-//	         bitmap = null;
-//	     }      
-//	     return bitmap; 
-//	 }
-
-    /**
-     * Returns given @Bitmap resized the to given size.
-     *
-     * @param bitmap    : Bitmap to resize.
-     * @param newHeight : Height to resize.
-     * @param newWidth  : Width to resize.
-     * @return Resized Bitmap.
-     */
-    public static Bitmap getResizedBitmap(final Bitmap bitmap, int newHeight, int newWidth) {
-
-        if (bitmap == null || newHeight < 0 || newWidth < 0 || newHeight + newWidth == 0)
-            return null;
-
-        Bitmap resizedBitmap;
-        final int height = bitmap.getHeight();
-        final int width = bitmap.getWidth();
-
-        if (newHeight == 0)
-            newHeight = (int) ((float) newWidth * (float) height / (float) width);
-
-        if (newWidth == 0)
-            newWidth = (int) ((float) newHeight * (float) width / (float) height);
-
-        float scaleHeight = ((float) newHeight) / height;
-        float scaleWidth = ((float) newWidth) / width;
-        Log.d("ImageUtils", "width: " + width + " height: " + height + " newWidth: " + newWidth + " newHeight: " + newHeight + " scaleWidth: " + scaleWidth + " scaleHeight: " + scaleHeight);
-
-        // create a matrix for the manipulation
-        final Matrix matrix = new Matrix();
-        // resize the bit map
-        matrix.postScale(scaleWidth, scaleHeight);
-
-        try {
-            // recreate the new Bitmap
-            resizedBitmap = Bitmap.createBitmap(bitmap, 0, 0, width, height, matrix, true);
-            // resizedBitmap = Bitmap.createScaledBitmap(bm, newWidth, // newHeight, true);
-        } catch (Exception e) {
-            android.util.Log.e(TAG, e.getMessage());
-            resizedBitmap = null;
-        } catch (Throwable e) {
-            android.util.Log.e(TAG, e.getMessage());
-            resizedBitmap = null;
-        }
-
-        return resizedBitmap;
-    }
-
-    /**
-     * Returns @Bitmap resized to newHeight and newWidth
-     * OR resized by only newHeight if newWidth==0
-     * OR resized by only newWidth if newHeight==0
-     * according to aspect ratio
-     *
-     * @param context
-     * @param bitmapResId
-     * @param newHeight
-     * @param newWidth
-     * @return
-     */
-    public static Bitmap getResizedBitmapFromResources(final Context context, final int bitmapResId, final int newHeight, final int newWidth) {
-        if (context == null || bitmapResId == 0)
-            return null;
-        return getResizedBitmapFromResources(context, bitmapResId, newHeight, newWidth, false);
-    }
-
-    public static Bitmap getResizedBitmapFromResources(final Context context, final int bitmapResId, final int newHeight, final int newWidth, final boolean isOptimistic) {
-        if (context == null || bitmapResId == 0)
-            return null;
-        Resources resources = context.getResources();
-        ContentResolver contentResolver = context.getContentResolver();
-        return getResizedBitmapFromResources(resources, contentResolver, bitmapResId, newHeight, newWidth, isOptimistic);
-    }
-
-    /**
-     * Returns resized
-     *
-     * @param resources
-     * @param contentResolver
-     * @param bitmapResId
-     * @param newHeight
-     * @param newWidth
-     * @return
-     */
-    public static Bitmap getResizedBitmapFromResources(final Resources resources, final ContentResolver contentResolver, final int bitmapResId, final int newHeight, final int newWidth) {
-        if (resources == null)
-            return null;
-        return getResizedBitmapFromResources(resources, contentResolver, bitmapResId, newHeight, newWidth, false);
-    }
-
-    public static Bitmap getResizedBitmapFromResources(final Resources resources, final ContentResolver contentResolver, final int bitmapResId, final int newHeight, final int newWidth, final boolean isOptimistic) {
-        if (resources == null || contentResolver == null)
-            return null;
-
-        Bitmap bitmap;
-
-        if (newHeight > 0 && newWidth > 0)
-            bitmap = getBitmapFromResources(resources, contentResolver, bitmapResId, Math.max(newHeight, newWidth), isOptimistic);
-        else if (newWidth > 0)
-            bitmap = getBitmapFromResourcesWithMaxWidth(resources, contentResolver, bitmapResId, newWidth, isOptimistic);
-        else
-            bitmap = getBitmapFromResources(resources, contentResolver, bitmapResId, newHeight, isOptimistic);
-
-        return getResizedBitmap(bitmap, newHeight, newWidth);
-    }
 
     /**
      * Returns @Bitmap obtained from Raw resources folder

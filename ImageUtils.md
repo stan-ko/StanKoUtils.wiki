@@ -102,408 +102,227 @@ Returns Bitmap from Drawable resources resized to given dimensions using Matrix 
 Returns null if given Bitmap is null or one dimensions is lower than 0 or both dimensions are set to 0 or Exception (like OOM) happens.
 
 
-
-
-    /**
-     * Returns instance of BitmapInfo for given image File
-     *
-     * @param bitmapFile - am image File
-     * @return BitmapInfo or null if File is null or not readable
-     */
-    public static BitmapInfo getBitmapInfoFromFile(final File bitmapFile) {
-
-    /**
-     * Returns instance of BitmapInfo for given image File stream
-     *
-     * @param inputStream
-     * @return BitmapInfo or null if stream is null or any Exception happens
-     */
-    public static BitmapInfo getBitmapInfoFromStream(final InputStream inputStream) {
-
-    /**
-     * Returns instance of BitmapInfo for given image Uri, needs Context so it depends to
-     * Initializer's one so it has to be initialized first.
-     *
-     * @param uri of an image
-     * @return BitmapInfo or null if Uri or Context is null (Initializer was not initialized)
-     */
-    public static BitmapInfo getBitmapInfoFromUri(final Uri uri) {
-
-    /**
-     * Returns Uri of given drawable resource. It needs Context so it depends to Initializer's one
-     * and thus Initializer has to be initialized first.
-     *
-     * @param bitmapResId
-     * @return BitmapInfo or null if bitmapResId==0 or Initializer was not initialized
-     */
     public static BitmapInfo getBitmapInfoFromResources(final int bitmapResId) {
 
-    /**
-     * Returns Uri of given drawable resource. It needs Context so it depends to Initializer's one
-     *
-     * @param context
-     * @param bitmapResId
-     * @return BitmapInfo or null if context is null or bitmapResId==0
-     */
+Returns Uri of given drawable resource. It needs Context so it depends to Initializer's one and thus Initializer has to be initialized first.
+
     public static BitmapInfo getBitmapInfoFromResources(final Context context, final int bitmapResId) {
 
-    /**
-     * Returns instance of BitmapInfo for given image Uri
-     *
-     * @param uri     of an image
-     * @param context any Context
-     * @return BitmapInfo or null if Uri or Context is null
-     */
-    public static BitmapInfo getBitmapInfoFromUri(final Uri uri, final Context context) {
+Returns Uri of given drawable resource. It needs Context so it depends to Initializer's one
 
-    /**
-     * Class represents generic Bitmap information like heght, width and orientation (ignoring EXIF)
-     * Since all fields are final and public no getters need.
-     */
-    public static class BitmapInfo {
 
-    /**
-     * Returns size of a bitmap in bytes
-     *
-     * @param bitmap
-     * @return
-     */
     public static int getBitmapSizeInBytes(final Bitmap bitmap) {
 
-    //*********************************************************************************************
-    //
-    // Bitmap getter methods
-    //
-    //*********************************************************************************************
+Returns size of a bitmap in bytes
+
+
+Bitmap getter methods
+They are basically the same by parameters, the only difference is in source - is it file, drawable resource or Uri.
 
     //
     // File
     //
 
-    /**
-     * Decodes an image from File to Bitmap without any scaling
-     * Uses default sideSizeLimit (0) and isOptimistic(false)
-     *
-     * @param bitmapFile
-     * @return
-     */
-    public static Bitmap getBitmapFromFile(final String bitmapFile) {
+    public static Bitmap getBitmapFromFile(final String bitmapFile)  
 
-    /**
-     * Decodes an image from File to Bitmap without any scaling
-     *
-     * @param bitmapFile
-     * @return
-     */
-    public static Bitmap getBitmapFromFile(final File bitmapFile) {
+Decodes an image from File to Bitmap without any scaling.  
+Uses default sideSizeLimit (0) and isOptimistic(false)  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     * Uses default isOptimistic = false
-     * if heightLimit = 0 it will be set to DeviceInfo.getDeviceMaxSideSizeByDensity()
-     *
-     * @param bitmapFile
-     * @param heightLimit - max image height.
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxHeight(final String bitmapFile, final int heightLimit) {
+    public static Bitmap getBitmapFromFile(final File bitmapFile)  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     * Uses default isOptimistic(false)
-     * if heightLimit = 0 it will be set to DeviceInfo.getDeviceMaxSideSizeByDensity()
-     *
-     * @param bitmapFile
-     * @param heightLimit - max image height.
-     * @return
-     */
+Decodes an image from File to Bitmap without any scaling so it is not OOM aware.  
+
+    public static Bitmap getBitmapFromFileWithMaxHeight(final String bitmapFile, final int heightLimit)  
+
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
+Uses default isOptimistic = false  
+if heightLimit = 0 it will be set to DeviceInfo.getDeviceMaxSideSizeByDensity()  
+
     public static Bitmap getBitmapFromFileWithMaxHeight(final File bitmapFile, final int heightLimit) {
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     * if heightLimit = 0 it will be set to DeviceInfo.getDeviceMaxSideSizeByDensity()
-     *
-     * @param bitmapFile
-     * @param heightLimit  - max image height.
-     * @param isOptimistic - if true may return bigger image, smaller or equal if false
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxHeight(final String bitmapFile, final int heightLimit, final boolean isOptimistic) {
+Decodes an image to Bitmap downscaling it to reduce memory consumption.
+Uses default isOptimistic(false)  
+if heightLimit = 0 it will be set to DeviceInfo.getDeviceMaxSideSizeByDensity()  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     *
-     * @param bitmapFile
-     * @param heightLimit  - max image height. Uses DeviceInfo height if 0 passed.
-     * @param isOptimistic - if true may return bigger image, smaller or equal if false
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxHeight(final File bitmapFile, final int heightLimit, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromFileWithMaxHeight(final String bitmapFile, final int heightLimit, final boolean isOptimistic)  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption
-     * Uses default widthLimit = 0  and isOptimistic = false
-     *
-     * @param bitmapFile
-     * @return
-     */
+Decodes an image to Bitmap downscaling it to reduce memory consumption.
+if heightLimit = 0 it will be set to DeviceInfo.getDeviceMaxSideSizeByDensity()
+
+    public static Bitmap getBitmapFromFileWithMaxHeight(final File bitmapFile, final int heightLimit, final boolean isOptimistic)  
+
+Decodes an image to Bitmap downscaling it to reduce memory consumption.
+
     public static Bitmap getBitmapFromFileWithMaxWidth(final String bitmapFile) {
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption
-     * Uses default widthLimit = 0 and isOptimistic = false
-     *
-     * @param bitmapFile
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxWidth(final File bitmapFile) {
+Decodes an image to Bitmap downscaling it to reduce memory consumption
+Uses default widthLimit = 0  and isOptimistic = false
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     * Uses default isOptimistic = false
-     *
-     * @param bitmapFile
-     * @param widthLimit - max image width. Uses DeviceInfo width if 0 passed.
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxWidth(final String bitmapFile, final int widthLimit) {
+    public static Bitmap getBitmapFromFileWithMaxWidth(final File bitmapFile)  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     * Uses default isOptimistic(false)
-     *
-     * @param bitmapFile
-     * @param widthLimit - max image width. Uses DeviceInfo width if 0 passed.
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxWidth(final File bitmapFile, final int widthLimit) {
+Decodes an image to Bitmap downscaling it to reduce memory consumption  
+Uses default widthLimit = 0 and isOptimistic = false  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     *
-     * @param bitmapFile
-     * @param widthLimit   - max image width. Uses DeviceInfo width if 0 passed.
-     * @param isOptimistic - if true may return bigger image, smaller or equal if false
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxWidth(final String bitmapFile, final int widthLimit, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromFileWithMaxWidth(final String bitmapFile, final int widthLimit)    
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     *
-     * @param bitmapFile
-     * @param widthLimit   - max image width. Uses DeviceInfo width if 0 passed.
-     * @param isOptimistic - if true may return bigger image, smaller or equal if false
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxWidth(final File bitmapFile, final int widthLimit, final boolean isOptimistic) {
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
+Uses default isOptimistic = false  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     *
-     * @param bitmapFilePath
-     * @param maxSideSize    - max image side size (height or width). Uses DeviceInfo width if 0 passed.
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxSideSize(final String bitmapFilePath, final int maxSideSize) {
+    public static Bitmap getBitmapFromFileWithMaxWidth(final File bitmapFile, final int widthLimit)  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     *
-     * @param bitmapFile
-     * @param maxSideSize - max image side size (height or width). Uses DeviceInfo width if 0 passed.
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxSideSize(final File bitmapFile, final int maxSideSize, final boolean isOptimistic) {
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
+Uses default isOptimistic(false)  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     *
-     * @param bitmapFilePath
-     * @param maxSideSize    - max image side size (height or width). Uses DeviceInfo width if 0 passed.
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxSideSize(final String bitmapFilePath, final int maxSideSize, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromFileWithMaxWidth(final String bitmapFile, final int widthLimit, final boolean isOptimistic)  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     *
-     * @param bitmapFile
-     * @param maxSideSize - max image side size (height or width). Uses DeviceInfo width if 0 passed.
-     * @return
-     */
-    public static Bitmap getBitmapFromFileWithMaxSideSize(final File bitmapFile, final int maxSideSize) {
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
 
-    /**
-     * Decodes an image to Bitmap downscaling it to reduce memory consumption.
-     *
-     * @param bitmapFile
-     * @param maxSideSize  - max image side size. Uses DeviceInfo width if 0 passed.
-     * @param isOptimistic - if true may return bigger image, smaller or equal if false
-     * @return
-     */
+    public static Bitmap getBitmapFromFileWithMaxWidth(final File bitmapFile, final int widthLimit, final boolean isOptimistic)  
+
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
+
+    public static Bitmap getBitmapFromFileWithMaxSideSize(final String bitmapFilePath, final int maxSideSize)  
+
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
+
+    public static Bitmap getBitmapFromFileWithMaxSideSize(final File bitmapFile, final int maxSideSize, final boolean isOptimistic)  
+
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
+
+    public static Bitmap getBitmapFromFileWithMaxSideSize(final String bitmapFilePath, final int maxSideSize, final boolean isOptimistic)  
+
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
+
+    public static Bitmap getBitmapFromFileWithMaxSideSize(final File bitmapFile, final int maxSideSize)  
+
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
+
     public static Bitmap getBitmapFromFileWithMaxSideSize(final File bitmapFile,
                                                           int maxSideSize,
                                                           final Boolean isByHeight,
-                                                          final boolean isOptimistic) {
+                                                          final boolean isOptimistic)  
 
-    public static Bitmap getResizedBitmapFromFile(final String bitmapFile, final int newHeight, final int newWidth) {
+Decodes an image to Bitmap downscaling it to reduce memory consumption.  
 
-    public static Bitmap getResizedBitmapFromFile(final File bitmapFile, final int newHeight, final int newWidth) {
+    public static Bitmap getResizedBitmapFromFile(final String bitmapFile, final int newHeight, final int newWidth)  
 
-    public static Bitmap getResizedBitmapFromFile(final String bitmapFile, final int newHeight, final int newWidth, final boolean isOptimistic) {
+    public static Bitmap getResizedBitmapFromFile(final File bitmapFile, final int newHeight, final int newWidth)  
 
-    public static Bitmap getResizedBitmapFromFile(final File bitmapFile, final int newHeight, int newWidth, final boolean isOptimistic) {
+    public static Bitmap getResizedBitmapFromFile(final String bitmapFile, final int newHeight, final int newWidth, final boolean isOptimistic)  
+
+    public static Bitmap getResizedBitmapFromFile(final File bitmapFile, final int newHeight, int newWidth, final boolean isOptimistic)  
 
     // FileDescriptor
 
-    public static Bitmap getBitmapFromFileDescriptorWithMaxHeight(final FileDescriptor fileDescriptor, final int maxHeight) {
+    public static Bitmap getBitmapFromFileDescriptorWithMaxHeight(final FileDescriptor fileDescriptor, final int maxHeight)  
 
-    public static Bitmap getBitmapFromFileDescriptorWithMaxHeight(final FileDescriptor fileDescriptor, final int maxHeight, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromFileDescriptorWithMaxHeight(final FileDescriptor fileDescriptor, final int maxHeight, final boolean isOptimistic)  
 
-    public static Bitmap getBitmapFromFileDescriptorWithMaxWidth(final FileDescriptor fileDescriptor, final int maxWidth) {
+    public static Bitmap getBitmapFromFileDescriptorWithMaxWidth(final FileDescriptor fileDescriptor, final int maxWidth)  
 
-    public static Bitmap getBitmapFromFileDescriptorWithMaxWidth(final FileDescriptor fileDescriptor, final int maxWidth, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromFileDescriptorWithMaxWidth(final FileDescriptor fileDescriptor, final int maxWidth, final boolean isOptimistic)  
 
-    public static Bitmap getBitmapFromFileDescriptorWithMaxSideSize(final FileDescriptor fileDescriptor, final int maxSideSize) {
+    public static Bitmap getBitmapFromFileDescriptorWithMaxSideSize(final FileDescriptor fileDescriptor, final int maxSideSize)  
 
-    public static Bitmap getBitmapFromFileDescriptorWithMaxSideSize(final FileDescriptor fileDescriptor, final int maxSideSize, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromFileDescriptorWithMaxSideSize(final FileDescriptor fileDescriptor, final int maxSideSize, final boolean isOptimistic)  
 
     public static Bitmap getBitmapFromFileDescriptorWithMaxSideSize(final FileDescriptor fileDescriptor,
                                                                     final int maxSideSize,
                                                                     final Boolean isByHeight,
-                                                                    final boolean isOptimistic) {
-
+                                                                    final boolean isOptimistic)  
 
     //
     // Resources
     //
 
-    public static Bitmap getBitmapFromResources(final int drawableResId) {
+    public static Bitmap getBitmapFromResources(final int drawableResId)  
 
-    public static Bitmap getBitmapFromResources(final Context context, final int drawableResId) {
+    public static Bitmap getBitmapFromResources(final Context context, final int drawableResId)  
 
-    public static Bitmap getBitmapFromResources(final Resources resources, final int drawableResId) {
+    public static Bitmap getBitmapFromResources(final Resources resources, final int drawableResId)  
 
-    public static Bitmap getBitmapFromResourcesWithMaxHeight(final Context context, final int drawableResId, final int maxHeight) {
+    public static Bitmap getBitmapFromResourcesWithMaxHeight(final Context context, final int drawableResId, final int maxHeight)  
 
-    public static Bitmap getBitmapFromResourcesWithMaxHeight(final Context context, final int drawableResId, final int maxHeight, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromResourcesWithMaxHeight(final Context context, final int drawableResId, final int maxHeight, final boolean isOptimistic)  
 
-    public static Bitmap getBitmapFromResourcesWithMaxWidth(final Context context, final int drawableResId, final int maxWidth, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromResourcesWithMaxWidth(final Context context, final int drawableResId, final int maxWidth, final boolean isOptimistic)  
 
-    public static Bitmap getBitmapFromResourcesWithMaxSideSize(final Context context, final int drawableResId, final int maxSideSize) {
+    public static Bitmap getBitmapFromResourcesWithMaxSideSize(final Context context, final int drawableResId, final int maxSideSize)  
 
     public static Bitmap getBitmapFromResourcesWithMaxSideSize(final Context context,
                                                                final int drawableResId,
                                                                final int maxSideSize,
                                                                final Boolean isByHeight,
-                                                               final boolean isOptimistic) {
+                                                               final boolean isOptimistic)  
 
     public static Bitmap getBitmapFromStreamWithMaxSideSize(final InputStream inputStream,
                                                             final int maxSideSize,
                                                             final Boolean isByHeight,
-                                                            final boolean isOptimistic) {
+                                                            final boolean isOptimistic)  
 
-    /**
-     * Returns Bitmap obtained from Raw resources folder, uses Inititalizer context so Initializer
-     * must be initialized before call.
-     *
-     * @param mBitmapResId
-     * @return
-     */
-    public static Bitmap getBitmapFromRawResources(final int mBitmapResId) {
+    public static Bitmap getBitmapFromRawResources(final int mBitmapResId)  
 
-    /**
-     * Returns @Bitmap obtained from Raw resources folder
-     *
-     * @param context
-     * @param mBitmapResId
-     * @return
-     */
-    public static Bitmap getBitmapFromRawResources(final Context context, final int mBitmapResId) {
+Returns Bitmap obtained from Raw resources folder, uses Inititalizer context so Initializer must be initialized before call.  
 
-    /**
-     * Returns Bitmap resized to newHeight and newWidth taken from Drawable resources.
-     * Ignores image aspect ratio if both dimensions set, respects aspect ratio if only one
-     * dimension (height or width) set but other is 0. Uses Initializer's context so Initializer
-     * must be initialized previously otherwise returns null.
-     * Returns null if Initializer has not been initialized before or bitmapResId is 0 or one
-     * dimensions is lower than 0 or both dimensions are set to 0 or Exception (like OOM) happens.
-     *
-     * @param bitmapResId
-     * @param newHeight
-     * @param newWidth
-     * @return resized Bitmap or null
-     */
-    public static Bitmap getResizedBitmapFromResources(final int bitmapResId, final int newHeight, final int newWidth) {
+    public static Bitmap getBitmapFromRawResources(final Context context, final int mBitmapResId)  
 
-    /**
-     * Returns Bitmap resized to newHeight and newWidth taken from Drawable resources.
-     * Ignores image aspect ratio if both dimensions set, respects aspect ratio if only one
-     * dimension (height or width) set but other is 0.
-     * Returns null if context is null or bitmapResId is 0 or one dimensions is lower than 0 or both
-     * dimensions are set to 0 or Exception (like OOM) happens.
-     *
-     * @param context
-     * @param bitmapResId
-     * @param newHeight
-     * @param newWidth
-     * @return resized Bitmap or null
-     */
-    public static Bitmap getResizedBitmapFromResources(final Context context, final int bitmapResId, final int newHeight, final int newWidth) {
+Returns Bitmap obtained from Raw resources folder  
 
-    /**
-     * Returns Bitmap resized to newHeight and newWidth taken from Drawable resources.
-     * Ignores image aspect ratio if both dimensions set, respects aspect ratio if only one
-     * dimension (height or width) set but other is 0
-     * Returns null if context is null or bitmapResId is 0 or one dimensions is lower than 0 or both
-     * dimensions are set to 0 or Exception (like OOM) happens.
-     *
-     * @param context
-     * @param bitmapResId
-     * @param newHeight
-     * @param newWidth
-     * @param isOptimistic
-     * @return resized Bitmap or null
-     */
+    public static Bitmap getResizedBitmapFromResources(final int bitmapResId, final int newHeight, final int newWidth)  
+
+Returns Bitmap resized to newHeight and newWidth taken from Drawable resources.  
+Ignores image aspect ratio if both dimensions set, respects aspect ratio if only one dimension (height or width) set but other is 0. Uses Initializer's context so Initializer must be initialized previously otherwise returns null.  
+Returns null if Initializer has not been initialized before or bitmapResId is 0 or one dimensions is lower than 0 or both dimensions are set to 0 or Exception (like OOM) happens.  
+
+    public static Bitmap getResizedBitmapFromResources(final Context context, final int bitmapResId, final int newHeight, final int newWidth)  
+
+Returns Bitmap resized to newHeight and newWidth taken from Drawable resources.  
+Ignores image aspect ratio if both dimensions set, respects aspect ratio if only one dimension (height or width) set but other is 0.  
+Returns null if context is null or bitmapResId is 0 or one dimensions is lower than 0 or both dimensions are set to 0 or Exception (like OOM) happens.  
+
     public static Bitmap getResizedBitmapFromResources(final Context context,
                                                        final int bitmapResId,
                                                        final int newHeight,
                                                        final int newWidth,
-                                                       final boolean isOptimistic) {
+                                                       final boolean isOptimistic)  
+
+Returns Bitmap resized to newHeight and newWidth taken from Drawable resources.  
+Ignores image aspect ratio if both dimensions set, respects aspect ratio if only one dimension (height or width) set but other is 0. 
+Returns null if context is null or bitmapResId is 0 or one dimensions is lower than 0 or both dimensions are set to 0 or Exception (like OOM) happens.
 
     //
     // from Uri
     //
-    public static Uri getUriOfBitmapFromResources(final int mBitmapResId) {
 
-    public static Uri getUriOfBitmapFromResources(final Context context, final int mBitmapResId) {
+    public static Uri getUriOfBitmapFromResources(final int mBitmapResId)  
 
-    public static Uri getUriOfBitmapFromResources(final Resources resources, final int mBitmapResId) {
+    public static Uri getUriOfBitmapFromResources(final Context context, final int mBitmapResId)  
 
-    public static Bitmap getBitmapFromUri(final Context context, final Uri uri) {
+    public static Uri getUriOfBitmapFromResources(final Resources resources, final int mBitmapResId)  
 
-    public static Bitmap getBitmapFromUriWithMaxSideSize(final Uri uri, final int sideSizeLimit) {
+    public static Bitmap getBitmapFromUri(final Context context, final Uri uri)  
 
-    public static Bitmap getBitmapFromUriWithMaxSideSize(final Context context, final Uri uri, final int sideSizeLimit) {
+    public static Bitmap getBitmapFromUriWithMaxSideSize(final Uri uri, final int sideSizeLimit)  
 
-    public static Bitmap getBitmapFromUriWithMaxSideSize(final Context context, final Uri uri, final int sideSizeLimit, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromUriWithMaxSideSize(final Context context, final Uri uri, final int sideSizeLimit)  
+
+    public static Bitmap getBitmapFromUriWithMaxSideSize(final Context context, final Uri uri, final int sideSizeLimit, final boolean isOptimistic)  
 
     // height limit
-    public static Bitmap getBitmapFromUriWithMaxHeight(final Uri uri, final int heightLimit) {
+    public static Bitmap getBitmapFromUriWithMaxHeight(final Uri uri, final int heightLimit)  
 
-    public static Bitmap getBitmapFromUriWithMaxHeight(final Context context, final Uri uri, final int heightLimit) {
+    public static Bitmap getBitmapFromUriWithMaxHeight(final Context context, final Uri uri, final int heightLimit)  
 
-    public static Bitmap getBitmapFromUriWithMaxHeight(final Context context, final Uri uri, final int heightLimit, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromUriWithMaxHeight(final Context context, final Uri uri, final int heightLimit, final boolean isOptimistic)  
 
     // width limit
-    public static Bitmap getBitmapFromUriWithMaxWidth(final Uri uri, final int widthLimit) {
+    public static Bitmap getBitmapFromUriWithMaxWidth(final Uri uri, final int widthLimit)  
 
-    public static Bitmap getBitmapFromUriWithMaxWidth(final Context context, final Uri uri, final int widthLimit) {
+    public static Bitmap getBitmapFromUriWithMaxWidth(final Context context, final Uri uri, final int widthLimit)  
 
-    public static Bitmap getBitmapFromUriWithMaxWidth(final Context context, final Uri uri, final int widthLimit, final boolean isOptimistic) {
+    public static Bitmap getBitmapFromUriWithMaxWidth(final Context context, final Uri uri, final int widthLimit, final boolean isOptimistic)  
 
-    private static int getScaleRatio(final BitmapFactory.Options bmfOptions, final int maxSideSize, final Boolean isByHeight, final boolean isOptimistic) {
+    private static int getScaleRatio(final BitmapFactory.Options bmfOptions, final int maxSideSize, final Boolean isByHeight, final boolean isOptimistic)  
 
     //*********************************************************************************************
     //
